@@ -18,6 +18,6 @@ Firebase sử dụng collection riêng `rsvp_thuyvu_pastelblue`, `giftbook_thuyv
 
 Đã publish Firestore Rules cho các collection mới trong dự án `vo-iu-dino-848d2`. Khách được tạo phản hồi hợp lệ. Đọc/sửa/xoá RSVP, sổ tiền mừng và checklist chỉ dành cho tài khoản Google đã xác thực `ntd031096@gmail.com`. Vào `#admin`, nhập mật khẩu giao diện rồi chọn Đăng nhập Google. Hai domain đã được thêm vào Firebase Authorized domains. Các rules và dữ liệu thiệp cũ được giữ nguyên.
 
-Không thêm QR tiền mừng vì bản nguồn không có thông tin ngân hàng. Nội dung câu chuyện dùng lời mời đã có trong bản nguồn, không tự tạo sự kiện tình yêu.
+Khôi phục video mở phong bì, bố cục tên xếp tầng, phông chữ, các lớp trang trí, hiệu ứng chữ và album vuốt ngang theo mẫu gốc. Nội dung Love Story dùng đoạn văn mẫu của thiết kế gốc, chưa phải câu chuyện riêng do cặp đôi cung cấp. Không thêm QR tiền mừng vì bản nguồn không có thông tin ngân hàng.
 
 Ảnh xem trước `og.jpg` dùng URL tuyệt đối trên domain riêng.

@@ -1,4 +1,1044 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#c6dbea"><title>Thu Thuỷ &amp; Thanh Vũ · 20.12.2026</title><meta name="description" content="Trân trọng kính mời quý gia đình đến chung vui trong lễ vu quy của Thu Thuỷ và Thanh Vũ, ngày 20 tháng 12 năm 2026."><meta property="og:title" content="Thiệp cưới Thu Thuỷ &amp; Thanh Vũ"><meta property="og:description" content="20.12.2026 · Trân trọng kính mời quý gia đình"><meta property="og:image" content="https://pastelblue-thuyvuwedding.khunglongcon.com/og.jpg"><meta property="og:type" content="website"><style>@font-face{font-family:'MTD SpringVibes Floral Light';src:url(fonts/3a97f1b65df0e7e0.woff2)}
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#c6dbea" name="theme-color"/><title>Thu Thuỷ &amp; Thanh Vũ · 20.12.2026</title><meta content="Trân trọng kính mời quý gia đình đến chung vui trong lễ vu quy của Thu Thuỷ và Thanh Vũ, ngày 20 tháng 12 năm 2026." name="description"/><meta content="Thiệp cưới Thu Thuỷ &amp; Thanh Vũ" property="og:title"/><meta content="20.12.2026 · Trân trọng kính mời quý gia đình" property="og:description"/><meta content="https://pastelblue-thuyvuwedding.khunglongcon.com/og.jpg" property="og:image"/><meta content="website" property="og:type"/><style>
+/* Ảnh cắt có xoay (rotatedCropImg): trình duyệt chưa có đơn vị container thì phủ kín khung. */
+@supports not (width: max(1cqw, 1px)) {
+  .sm-rc { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; transform: none !important; }
+}
+/**
+ * Thiệp tự cô lập về mặt xếp lớp.
+ *
+ * Mỗi phần tử trong thiệp được phép mang z-index tới 999, và nút nhạc ghim
+ * còn cao hơn. Nếu không có `isolation`, những con số đó nằm chung một ngăn
+ * xếp với cả trang: một thiệp nhúng trong hero trang chủ hay trong popup xem
+ * trước sẽ chọc thủng header và cả popup đăng nhập. Cô lập ở đây khiến chúng
+ * chỉ so kè với nhau, còn vị trí của cả thiệp so với trang do khung bọc quyết
+ * định — đúng như mọi thành phần khác của app.
+ *
+ * Trang xem thiệp (`.sm-viewer-page`) mở lại cô lập này: ở đó thiệp chính là
+ * trang, và nút nhạc phải ghim theo màn hình chứ không theo thẻ card.
+ */
+.sm-canvas { position: relative; width: 100%; max-width: 420px; margin: 0 auto; overflow: hidden; isolation: isolate; }
+.sm-viewer-page .sm-canvas { isolation: auto; }
+/**
+ * Phần thiệp không tự cắt nữa (22/10/2026): việc cắt nằm ở `.sm-clip` bên
+ * trong, bọc nền và mọi khối thường — chúng bị cắt ở mép phần y như trước.
+ * Khối "Cho tràn" (`data-sm-spill`) đứng ngoài lớp ấy nên vắt được qua đường
+ * nối hai phần, nằm trên mọi thứ của phần bên kia nhờ z-index ≥ 1000.
+ *
+ * Mép trái/phải vẫn cắt theo khung thiệp: `.sm-canvas` đã cắt ở trang xem;
+ * `overflow-x: clip` ở đây cho trình sửa (khung thiệp mở cắt khi đang sửa).
+ * `clip` chứ không `hidden`: `hidden` một chiều kéo chiều kia thành `auto`
+ * — phần thiệp sẽ thành khung cuộn. Trình duyệt chưa biết `clip` bỏ qua dòng
+ * ấy, và phần không cắt ngang (khung thiệp vẫn cắt).
+ */
+.sm-section { position: relative; width: 100%; }
+@supports (overflow: clip) { .sm-section { overflow-x: clip; } }
+.sm-clip { position: absolute; inset: 0; overflow: hidden; }
+.sm-el { position: absolute; box-sizing: border-box; }
+.sm-el a { color: inherit; text-decoration: none; }
+/* Entrance effects.
+   Distances and scales are multiplied by --sm-k, the author's "intensity"
+   (1 when unset, so every invitation saved before it draws exactly as before).
+   They land on var(--sm-o, 1) rather than 1: that is the block's own opacity
+   when the author made it translucent, so the entrance ends where the block
+   already is instead of flashing opaque and snapping back. */
+@keyframes sm-fade { from { opacity: 0; } to { opacity: var(--sm-o, 1); } }
+@keyframes sm-slide-up { from { opacity: 0; transform: translateY(calc(28px * var(--sm-k, 1))); } to { opacity: var(--sm-o, 1); transform: none; } }
+@keyframes sm-slide-left { from { opacity: 0; transform: translateX(calc(28px * var(--sm-k, 1))); } to { opacity: var(--sm-o, 1); transform: none; } }
+@keyframes sm-zoom { from { opacity: 0; transform: scale(calc(1 - 0.08 * var(--sm-k, 1))); } to { opacity: var(--sm-o, 1); transform: scale(1); } }
+@keyframes sm-slide-down { from { opacity: 0; transform: translateY(calc(-28px * var(--sm-k, 1))); } to { opacity: var(--sm-o, 1); transform: none; } }
+@keyframes sm-slide-right { from { opacity: 0; transform: translateX(calc(-28px * var(--sm-k, 1))); } to { opacity: var(--sm-o, 1); transform: none; } }
+@keyframes sm-zoom-out { from { opacity: 0; transform: scale(calc(1 + 0.08 * var(--sm-k, 1))); } to { opacity: var(--sm-o, 1); transform: scale(1); } }
+/* Softer group. 'rise' travels further than slide-up but starts slower, so it
+   reads as drifting into place rather than being pushed. */
+@keyframes sm-rise { from { opacity: 0; transform: translateY(calc(48px * var(--sm-k, 1))); } to { opacity: var(--sm-o, 1); transform: none; } }
+@keyframes sm-fade-zoom { from { opacity: 0; transform: scale(calc(1 - 0.035 * var(--sm-k, 1))); } to { opacity: var(--sm-o, 1); transform: scale(1); } }
+/* Wipes the element in from its own bottom edge. clip-path animates on the
+   compositor, so this stays smooth on a phone.
+   The clip box reaches 40px past the element on the three sides the wipe does
+   not travel, and past its top at the end: an inset of 0 cut the drop shadow
+   and the swash of a script font clean off for the whole animation. */
+@keyframes sm-reveal-up {
+  from { opacity: 0; clip-path: inset(100% -40px -40px -40px); transform: translateY(calc(12px * var(--sm-k, 1))); }
+  to { opacity: var(--sm-o, 1); clip-path: inset(-40px -40px -40px -40px); transform: none; }
+}
+@keyframes sm-tilt { from { opacity: 0; transform: rotate(calc(-3.5deg * var(--sm-k, 1))) translateY(calc(20px * var(--sm-k, 1))); } to { opacity: var(--sm-o, 1); transform: none; } }
+/* Louder group. */
+@keyframes sm-bounce {
+  0% { opacity: 0; transform: translateY(calc(34px * var(--sm-k, 1))) scale(0.96); }
+  60% { opacity: var(--sm-o, 1); transform: translateY(calc(-8px * var(--sm-k, 1))) scale(1.02); }
+  80% { transform: translateY(calc(3px * var(--sm-k, 1))) scale(0.995); }
+  100% { opacity: var(--sm-o, 1); transform: none; }
+}
+@keyframes sm-flip {
+  from { opacity: 0; transform: perspective(700px) rotateX(calc(72deg * var(--sm-k, 1))); }
+  to { opacity: var(--sm-o, 1); transform: perspective(700px) rotateX(0deg); }
+}
+/* Added with the Motion tab. Only the blur family repaints (filter); the rest
+   stay on transform / opacity / clip-path, which the GPU composites. */
+@keyframes sm-blur-in { from { opacity: 0; filter: blur(calc(10px * var(--sm-k, 1))); } to { opacity: var(--sm-o, 1); filter: none; } }
+@keyframes sm-pop {
+  0% { opacity: 0; transform: scale(calc(1 - 0.4 * var(--sm-k, 1))); }
+  70% { opacity: var(--sm-o, 1); transform: scale(calc(1 + 0.06 * var(--sm-k, 1))); }
+  100% { opacity: var(--sm-o, 1); transform: none; }
+}
+@keyframes sm-drop {
+  0% { opacity: 0; transform: translateY(calc(-60px * var(--sm-k, 1))); }
+  60% { opacity: var(--sm-o, 1); transform: translateY(calc(6px * var(--sm-k, 1))); }
+  80% { transform: translateY(calc(-2px * var(--sm-k, 1))); }
+  100% { opacity: var(--sm-o, 1); transform: none; }
+}
+@keyframes sm-wipe-left {
+  from { opacity: 0; clip-path: inset(-40px -40px -40px 100%); }
+  to { opacity: var(--sm-o, 1); clip-path: inset(-40px -40px -40px -40px); }
+}
+@keyframes sm-wipe-right {
+  from { opacity: 0; clip-path: inset(-40px 100% -40px -40px); }
+  to { opacity: var(--sm-o, 1); clip-path: inset(-40px -40px -40px -40px); }
+}
+@keyframes sm-wipe-down {
+  from { opacity: 0; clip-path: inset(-40px -40px 100% -40px); }
+  to { opacity: var(--sm-o, 1); clip-path: inset(-40px -40px -40px -40px); }
+}
+@keyframes sm-spin-in { from { opacity: 0; transform: rotate(calc(-180deg * var(--sm-k, 1))) scale(0.6); } to { opacity: var(--sm-o, 1); transform: none; } }
+@keyframes sm-elastic {
+  0% { opacity: 0; transform: scale(0.5); }
+  45% { opacity: var(--sm-o, 1); transform: scale(calc(1 + 0.12 * var(--sm-k, 1))); }
+  65% { transform: scale(calc(1 - 0.05 * var(--sm-k, 1))); }
+  82% { transform: scale(calc(1 + 0.03 * var(--sm-k, 1))); }
+  100% { opacity: var(--sm-o, 1); transform: none; }
+}
+@keyframes sm-swing-in {
+  0% { opacity: 0; transform: rotate(calc(-24deg * var(--sm-k, 1))) translateY(calc(-10px * var(--sm-k, 1))); }
+  55% { opacity: var(--sm-o, 1); transform: rotate(calc(7deg * var(--sm-k, 1))); }
+  78% { transform: rotate(calc(-3deg * var(--sm-k, 1))); }
+  100% { opacity: var(--sm-o, 1); transform: none; }
+}
+@keyframes sm-unfold { from { opacity: 0; transform: scaleY(calc(1 - 0.8 * var(--sm-k, 1))); } to { opacity: var(--sm-o, 1); transform: none; } }
+@keyframes sm-flip-y {
+  from { opacity: 0; transform: perspective(700px) rotateY(calc(80deg * var(--sm-k, 1))); }
+  to { opacity: var(--sm-o, 1); transform: perspective(700px) rotateY(0deg); }
+}
+@keyframes sm-roll-in { from { opacity: 0; transform: translateX(calc(-80px * var(--sm-k, 1))) rotate(calc(-60deg * var(--sm-k, 1))); } to { opacity: var(--sm-o, 1); transform: none; } }
+@keyframes sm-rise-blur {
+  from { opacity: 0; transform: translateY(calc(36px * var(--sm-k, 1))); filter: blur(6px); }
+  to { opacity: var(--sm-o, 1); transform: none; filter: none; }
+}
+@keyframes sm-zoom-blur {
+  from { opacity: 0; transform: scale(calc(1 + 0.2 * var(--sm-k, 1))); filter: blur(8px); }
+  to { opacity: var(--sm-o, 1); transform: none; filter: none; }
+}
+@keyframes sm-float-in {
+  from { opacity: 0; transform: translateY(calc(40px * var(--sm-k, 1))) scale(calc(1 - 0.03 * var(--sm-k, 1))); }
+  to { opacity: var(--sm-o, 1); transform: none; }
+}
+/* !important: a block the author made translucent carries an inline opacity,
+   and inline beats a class — it would sit visible, waiting for an entrance. */
+.sm-anim-pending { opacity: 0 !important; }
+/* Fill mode is backwards, never both.
+   backwards holds the first frame through the delay, which is what keeps an
+   element hidden until its turn. both also held the *last* frame for ever
+   after, and every last frame here is the element's natural state in name
+   only: reveal-up left a clip-path behind that cut its shadow, flip left a 3D
+   matrix that kept a GPU layer alive for the whole visit. Once an entrance has
+   played, the element has to be exactly what it would be with no entrance.
+   An author's easing arrives as an inline animation-timing-function and so
+   outranks every curve below. */
+/* Decelerating curve: the element arrives softly instead of snapping into
+   place, which is what makes a slow duration actually read as slow. */
+.sm-anim-fade,
+.sm-anim-slide-up,
+.sm-anim-slide-left,
+.sm-anim-zoom,
+.sm-anim-slide-down,
+.sm-anim-slide-right,
+.sm-anim-zoom-out,
+.sm-anim-tilt,
+.sm-anim-flip,
+.sm-anim-flip-y,
+.sm-anim-spin-in,
+.sm-anim-roll-in,
+.sm-anim-swing-in { animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
+/* The soft group gets a longer tail still — it eases out almost to a stop. */
+.sm-anim-rise,
+.sm-anim-fade-zoom,
+.sm-anim-reveal-up,
+.sm-anim-blur-in,
+.sm-anim-wipe-left,
+.sm-anim-wipe-right,
+.sm-anim-wipe-down,
+.sm-anim-unfold,
+.sm-anim-rise-blur,
+.sm-anim-zoom-blur,
+.sm-anim-float-in { animation-timing-function: cubic-bezier(0.16, 0.84, 0.28, 1); }
+/* These carry their own overshoot in the keyframes. */
+.sm-anim-bounce,
+.sm-anim-pop,
+.sm-anim-drop,
+.sm-anim-elastic { animation-timing-function: ease-out; }
+.sm-anim-fade { animation-name: sm-fade; animation-fill-mode: backwards; }
+.sm-anim-slide-up { animation-name: sm-slide-up; animation-fill-mode: backwards; }
+.sm-anim-slide-left { animation-name: sm-slide-left; animation-fill-mode: backwards; }
+.sm-anim-zoom { animation-name: sm-zoom; animation-fill-mode: backwards; }
+.sm-anim-slide-down { animation-name: sm-slide-down; animation-fill-mode: backwards; }
+.sm-anim-slide-right { animation-name: sm-slide-right; animation-fill-mode: backwards; }
+.sm-anim-zoom-out { animation-name: sm-zoom-out; animation-fill-mode: backwards; }
+.sm-anim-rise { animation-name: sm-rise; animation-fill-mode: backwards; }
+.sm-anim-fade-zoom { animation-name: sm-fade-zoom; animation-fill-mode: backwards; }
+.sm-anim-reveal-up { animation-name: sm-reveal-up; animation-fill-mode: backwards; }
+.sm-anim-tilt { animation-name: sm-tilt; animation-fill-mode: backwards; }
+.sm-anim-bounce { animation-name: sm-bounce; animation-fill-mode: backwards; }
+.sm-anim-flip { animation-name: sm-flip; animation-fill-mode: backwards; }
+.sm-anim-blur-in { animation-name: sm-blur-in; animation-fill-mode: backwards; }
+.sm-anim-pop { animation-name: sm-pop; animation-fill-mode: backwards; }
+.sm-anim-drop { animation-name: sm-drop; animation-fill-mode: backwards; }
+.sm-anim-wipe-left { animation-name: sm-wipe-left; animation-fill-mode: backwards; }
+.sm-anim-wipe-right { animation-name: sm-wipe-right; animation-fill-mode: backwards; }
+.sm-anim-wipe-down { animation-name: sm-wipe-down; animation-fill-mode: backwards; }
+.sm-anim-spin-in { animation-name: sm-spin-in; animation-fill-mode: backwards; }
+.sm-anim-elastic { animation-name: sm-elastic; animation-fill-mode: backwards; }
+.sm-anim-swing-in { animation-name: sm-swing-in; animation-fill-mode: backwards; }
+.sm-anim-unfold { animation-name: sm-unfold; animation-fill-mode: backwards; }
+.sm-anim-flip-y { animation-name: sm-flip-y; animation-fill-mode: backwards; }
+.sm-anim-roll-in { animation-name: sm-roll-in; animation-fill-mode: backwards; }
+.sm-anim-rise-blur { animation-name: sm-rise-blur; animation-fill-mode: backwards; }
+.sm-anim-zoom-blur { animation-name: sm-zoom-blur; animation-fill-mode: backwards; }
+.sm-anim-float-in { animation-name: sm-float-in; animation-fill-mode: backwards; }
+
+/* Nhả ra từ khe — mượt và như máy in. Không đụng độ đục: phần chưa ra đã bị che. */
+@keyframes sm-emerge-down { from { clip-path: inset(calc(var(--sm-by, 0px) + 1 * var(--sm-bh, 100%)) -40px -40px -40px); transform: translateY(calc(-1 * var(--sm-bh, 100%))); } to { clip-path: inset(calc(var(--sm-by, 0px) + 0 * var(--sm-bh, 100%)) -40px -40px -40px); transform: translateY(calc(0 * var(--sm-bh, 100%))); } }
+@keyframes sm-print-down { 0% { clip-path: inset(calc(var(--sm-by, 0px) + 1 * var(--sm-bh, 100%)) -40px -40px -40px); transform: translateY(calc(-1 * var(--sm-bh, 100%))); } 14% { clip-path: inset(calc(var(--sm-by, 0px) + 0.78 * var(--sm-bh, 100%)) -40px -40px -40px); transform: translateY(calc(-0.78 * var(--sm-bh, 100%))); } 24% { clip-path: inset(calc(var(--sm-by, 0px) + 0.78 * var(--sm-bh, 100%)) -40px -40px -40px); transform: translateY(calc(-0.78 * var(--sm-bh, 100%))); } 38% { clip-path: inset(calc(var(--sm-by, 0px) + 0.54 * var(--sm-bh, 100%)) -40px -40px -40px); transform: translateY(calc(-0.54 * var(--sm-bh, 100%))); } 48% { clip-path: inset(calc(var(--sm-by, 0px) + 0.54 * var(--sm-bh, 100%)) -40px -40px -40px); transform: translateY(calc(-0.54 * var(--sm-bh, 100%))); } 62% { clip-path: inset(calc(var(--sm-by, 0px) + 0.3 * var(--sm-bh, 100%)) -40px -40px -40px); transform: translateY(calc(-0.3 * var(--sm-bh, 100%))); } 72% { clip-path: inset(calc(var(--sm-by, 0px) + 0.3 * var(--sm-bh, 100%)) -40px -40px -40px); transform: translateY(calc(-0.3 * var(--sm-bh, 100%))); } 88% { clip-path: inset(calc(var(--sm-by, 0px) + 0.04 * var(--sm-bh, 100%)) -40px -40px -40px); transform: translateY(calc(-0.04 * var(--sm-bh, 100%))); } 100% { clip-path: inset(calc(var(--sm-by, 0px) + 0 * var(--sm-bh, 100%)) -40px -40px -40px); transform: translateY(calc(0 * var(--sm-bh, 100%))); } }
+@keyframes sm-emerge-up { from { clip-path: inset(-40px -40px calc(100% - var(--sm-by, 0px) - var(--sm-bh, 100%) + 1 * var(--sm-bh, 100%)) -40px); transform: translateY(calc(1 * var(--sm-bh, 100%))); } to { clip-path: inset(-40px -40px calc(100% - var(--sm-by, 0px) - var(--sm-bh, 100%) + 0 * var(--sm-bh, 100%)) -40px); transform: translateY(calc(0 * var(--sm-bh, 100%))); } }
+@keyframes sm-print-up { 0% { clip-path: inset(-40px -40px calc(100% - var(--sm-by, 0px) - var(--sm-bh, 100%) + 1 * var(--sm-bh, 100%)) -40px); transform: translateY(calc(1 * var(--sm-bh, 100%))); } 14% { clip-path: inset(-40px -40px calc(100% - var(--sm-by, 0px) - var(--sm-bh, 100%) + 0.78 * var(--sm-bh, 100%)) -40px); transform: translateY(calc(0.78 * var(--sm-bh, 100%))); } 24% { clip-path: inset(-40px -40px calc(100% - var(--sm-by, 0px) - var(--sm-bh, 100%) + 0.78 * var(--sm-bh, 100%)) -40px); transform: translateY(calc(0.78 * var(--sm-bh, 100%))); } 38% { clip-path: inset(-40px -40px calc(100% - var(--sm-by, 0px) - var(--sm-bh, 100%) + 0.54 * var(--sm-bh, 100%)) -40px); transform: translateY(calc(0.54 * var(--sm-bh, 100%))); } 48% { clip-path: inset(-40px -40px calc(100% - var(--sm-by, 0px) - var(--sm-bh, 100%) + 0.54 * var(--sm-bh, 100%)) -40px); transform: translateY(calc(0.54 * var(--sm-bh, 100%))); } 62% { clip-path: inset(-40px -40px calc(100% - var(--sm-by, 0px) - var(--sm-bh, 100%) + 0.3 * var(--sm-bh, 100%)) -40px); transform: translateY(calc(0.3 * var(--sm-bh, 100%))); } 72% { clip-path: inset(-40px -40px calc(100% - var(--sm-by, 0px) - var(--sm-bh, 100%) + 0.3 * var(--sm-bh, 100%)) -40px); transform: translateY(calc(0.3 * var(--sm-bh, 100%))); } 88% { clip-path: inset(-40px -40px calc(100% - var(--sm-by, 0px) - var(--sm-bh, 100%) + 0.04 * var(--sm-bh, 100%)) -40px); transform: translateY(calc(0.04 * var(--sm-bh, 100%))); } 100% { clip-path: inset(-40px -40px calc(100% - var(--sm-by, 0px) - var(--sm-bh, 100%) + 0 * var(--sm-bh, 100%)) -40px); transform: translateY(calc(0 * var(--sm-bh, 100%))); } }
+@keyframes sm-emerge-left { from { clip-path: inset(-40px calc(100% - var(--sm-bx, 0px) - var(--sm-bw, 100%) + 1 * var(--sm-bw, 100%)) -40px -40px); transform: translateX(calc(1 * var(--sm-bw, 100%))); } to { clip-path: inset(-40px calc(100% - var(--sm-bx, 0px) - var(--sm-bw, 100%) + 0 * var(--sm-bw, 100%)) -40px -40px); transform: translateX(calc(0 * var(--sm-bw, 100%))); } }
+@keyframes sm-print-left { 0% { clip-path: inset(-40px calc(100% - var(--sm-bx, 0px) - var(--sm-bw, 100%) + 1 * var(--sm-bw, 100%)) -40px -40px); transform: translateX(calc(1 * var(--sm-bw, 100%))); } 14% { clip-path: inset(-40px calc(100% - var(--sm-bx, 0px) - var(--sm-bw, 100%) + 0.78 * var(--sm-bw, 100%)) -40px -40px); transform: translateX(calc(0.78 * var(--sm-bw, 100%))); } 24% { clip-path: inset(-40px calc(100% - var(--sm-bx, 0px) - var(--sm-bw, 100%) + 0.78 * var(--sm-bw, 100%)) -40px -40px); transform: translateX(calc(0.78 * var(--sm-bw, 100%))); } 38% { clip-path: inset(-40px calc(100% - var(--sm-bx, 0px) - var(--sm-bw, 100%) + 0.54 * var(--sm-bw, 100%)) -40px -40px); transform: translateX(calc(0.54 * var(--sm-bw, 100%))); } 48% { clip-path: inset(-40px calc(100% - var(--sm-bx, 0px) - var(--sm-bw, 100%) + 0.54 * var(--sm-bw, 100%)) -40px -40px); transform: translateX(calc(0.54 * var(--sm-bw, 100%))); } 62% { clip-path: inset(-40px calc(100% - var(--sm-bx, 0px) - var(--sm-bw, 100%) + 0.3 * var(--sm-bw, 100%)) -40px -40px); transform: translateX(calc(0.3 * var(--sm-bw, 100%))); } 72% { clip-path: inset(-40px calc(100% - var(--sm-bx, 0px) - var(--sm-bw, 100%) + 0.3 * var(--sm-bw, 100%)) -40px -40px); transform: translateX(calc(0.3 * var(--sm-bw, 100%))); } 88% { clip-path: inset(-40px calc(100% - var(--sm-bx, 0px) - var(--sm-bw, 100%) + 0.04 * var(--sm-bw, 100%)) -40px -40px); transform: translateX(calc(0.04 * var(--sm-bw, 100%))); } 100% { clip-path: inset(-40px calc(100% - var(--sm-bx, 0px) - var(--sm-bw, 100%) + 0 * var(--sm-bw, 100%)) -40px -40px); transform: translateX(calc(0 * var(--sm-bw, 100%))); } }
+@keyframes sm-emerge-right { from { clip-path: inset(-40px -40px -40px calc(var(--sm-bx, 0px) + 1 * var(--sm-bw, 100%))); transform: translateX(calc(-1 * var(--sm-bw, 100%))); } to { clip-path: inset(-40px -40px -40px calc(var(--sm-bx, 0px) + 0 * var(--sm-bw, 100%))); transform: translateX(calc(0 * var(--sm-bw, 100%))); } }
+@keyframes sm-print-right { 0% { clip-path: inset(-40px -40px -40px calc(var(--sm-bx, 0px) + 1 * var(--sm-bw, 100%))); transform: translateX(calc(-1 * var(--sm-bw, 100%))); } 14% { clip-path: inset(-40px -40px -40px calc(var(--sm-bx, 0px) + 0.78 * var(--sm-bw, 100%))); transform: translateX(calc(-0.78 * var(--sm-bw, 100%))); } 24% { clip-path: inset(-40px -40px -40px calc(var(--sm-bx, 0px) + 0.78 * var(--sm-bw, 100%))); transform: translateX(calc(-0.78 * var(--sm-bw, 100%))); } 38% { clip-path: inset(-40px -40px -40px calc(var(--sm-bx, 0px) + 0.54 * var(--sm-bw, 100%))); transform: translateX(calc(-0.54 * var(--sm-bw, 100%))); } 48% { clip-path: inset(-40px -40px -40px calc(var(--sm-bx, 0px) + 0.54 * var(--sm-bw, 100%))); transform: translateX(calc(-0.54 * var(--sm-bw, 100%))); } 62% { clip-path: inset(-40px -40px -40px calc(var(--sm-bx, 0px) + 0.3 * var(--sm-bw, 100%))); transform: translateX(calc(-0.3 * var(--sm-bw, 100%))); } 72% { clip-path: inset(-40px -40px -40px calc(var(--sm-bx, 0px) + 0.3 * var(--sm-bw, 100%))); transform: translateX(calc(-0.3 * var(--sm-bw, 100%))); } 88% { clip-path: inset(-40px -40px -40px calc(var(--sm-bx, 0px) + 0.04 * var(--sm-bw, 100%))); transform: translateX(calc(-0.04 * var(--sm-bw, 100%))); } 100% { clip-path: inset(-40px -40px -40px calc(var(--sm-bx, 0px) + 0 * var(--sm-bw, 100%))); transform: translateX(calc(0 * var(--sm-bw, 100%))); } }
+/* Mở từ đường giữa ra hai bên (h: sang trái phải; v: lên xuống). */
+@keyframes sm-split-h {
+  from { clip-path: inset(-40px calc(100% - calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2)) -40px calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2)); }
+  to { clip-path: inset(-40px calc(100% - var(--sm-bx, 0px) - var(--sm-bw, 100%) - 40px) -40px calc(var(--sm-bx, 0px) - 40px)); }
+}
+@keyframes sm-split-v {
+  from { clip-path: inset(calc(var(--sm-by, 0px) + var(--sm-bh, 100%) / 2) -40px calc(100% - calc(var(--sm-by, 0px) + var(--sm-bh, 100%) / 2)) -40px); }
+  to { clip-path: inset(calc(var(--sm-by, 0px) - 40px) -40px calc(100% - var(--sm-by, 0px) - var(--sm-bh, 100%) - 40px) -40px); }
+}
+/* Loang tròn từ tâm. 75% của bán kính tham chiếu phủ quá nửa đường chéo (70,7%)
+   với mọi tỉ lệ khung; nhóm thì script tính sẵn bán kính bằng px (--sm-br). */
+@keyframes sm-iris {
+  from { opacity: 0; clip-path: circle(0% at calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2) calc(var(--sm-by, 0px) + var(--sm-bh, 100%) / 2)); }
+  12% { opacity: var(--sm-o, 1); }
+  to { opacity: var(--sm-o, 1); clip-path: circle(var(--sm-br, 75%) at calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2) calc(var(--sm-by, 0px) + var(--sm-bh, 100%) / 2)); }
+}
+@keyframes sm-fly-right { from { transform: translateX(calc(-1 * (var(--sm-x, 0px) + var(--sm-bx, 0px) + var(--sm-bw, 100%)) - 24px)); } to { transform: translateX(0px); } }
+@keyframes sm-fly-left { from { transform: translateX(calc(var(--sm-cw, 420px) - var(--sm-x, 0px) - var(--sm-bx, 0px) + 24px)); } to { transform: translateX(0px); } }
+@keyframes sm-fly-down { from { transform: translateY(calc(-1 * (var(--sm-y, 0px) + var(--sm-by, 0px) + var(--sm-bh, 100%)) - 24px)); } to { transform: translateY(0px); } }
+@keyframes sm-fly-up { from { transform: translateY(calc(var(--sm-sh, 800px) - var(--sm-y, 0px) - var(--sm-by, 0px) + 24px)); } to { transform: translateY(0px); } }
+@keyframes sm-door-left {
+  0% { opacity: 0; transform: perspective(900px) translate(calc(var(--sm-bx, 0px) - 50%), 0px) rotateY(-95deg) translate(calc(-1 * calc(var(--sm-bx, 0px) - 50%)), calc(-1 * 0px)); }
+  22% { opacity: var(--sm-o, 1); }
+  76% { transform: perspective(900px) translate(calc(var(--sm-bx, 0px) - 50%), 0px) rotateY(5deg) translate(calc(-1 * calc(var(--sm-bx, 0px) - 50%)), calc(-1 * 0px)); }
+  100% { opacity: var(--sm-o, 1); transform: perspective(900px) translate(calc(var(--sm-bx, 0px) - 50%), 0px) rotateY(0deg) translate(calc(-1 * calc(var(--sm-bx, 0px) - 50%)), calc(-1 * 0px)); }
+}
+@keyframes sm-door-right {
+  0% { opacity: 0; transform: perspective(900px) translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%), 0px) rotateY(95deg) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%)), calc(-1 * 0px)); }
+  22% { opacity: var(--sm-o, 1); }
+  76% { transform: perspective(900px) translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%), 0px) rotateY(-5deg) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%)), calc(-1 * 0px)); }
+  100% { opacity: var(--sm-o, 1); transform: perspective(900px) translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%), 0px) rotateY(0deg) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%)), calc(-1 * 0px)); }
+}
+/* Ảnh. Ba hiệu ứng này đi bằng filter — vẽ lại từng khung, nhưng chỉ chạy một lần. */
+@keyframes sm-flash {
+  0% { opacity: 0; filter: brightness(4) contrast(0.6); transform: scale(calc(1 + 0.03 * var(--sm-k, 1))); }
+  8% { opacity: var(--sm-o, 1); filter: brightness(4) contrast(0.6); }
+  100% { opacity: var(--sm-o, 1); filter: brightness(1) contrast(1); transform: scale(1); }
+}
+@keyframes sm-develop {
+  0% { opacity: 0; filter: brightness(1.7) contrast(0.35) saturate(0) sepia(0.35) blur(1.5px); }
+  15% { opacity: var(--sm-o, 1); }
+  100% { opacity: var(--sm-o, 1); filter: brightness(1) contrast(1) saturate(1) sepia(0) blur(0px); }
+}
+@keyframes sm-colorize {
+  0% { opacity: 0; filter: grayscale(1); }
+  18% { opacity: var(--sm-o, 1); filter: grayscale(1); }
+  100% { opacity: var(--sm-o, 1); filter: grayscale(0); }
+}
+@keyframes sm-hang {
+  0% { opacity: 0; transform: translateY(calc(-40px * var(--sm-k, 1))) translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%), calc(var(--sm-by, 0px) - 50%)) rotate(calc(16deg * var(--sm-k, 1))) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%)), calc(-1 * calc(var(--sm-by, 0px) - 50%))); }
+  22% { opacity: var(--sm-o, 1); transform: translateY(0px) translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%), calc(var(--sm-by, 0px) - 50%)) rotate(calc(-11deg * var(--sm-k, 1))) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%)), calc(-1 * calc(var(--sm-by, 0px) - 50%))); }
+  42% { transform: translateY(0px) translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%), calc(var(--sm-by, 0px) - 50%)) rotate(calc(7deg * var(--sm-k, 1))) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%)), calc(-1 * calc(var(--sm-by, 0px) - 50%))); }
+  60% { transform: translateY(0px) translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%), calc(var(--sm-by, 0px) - 50%)) rotate(calc(-4deg * var(--sm-k, 1))) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%)), calc(-1 * calc(var(--sm-by, 0px) - 50%))); }
+  78% { transform: translateY(0px) translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%), calc(var(--sm-by, 0px) - 50%)) rotate(calc(2deg * var(--sm-k, 1))) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%)), calc(-1 * calc(var(--sm-by, 0px) - 50%))); }
+  90% { transform: translateY(0px) translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%), calc(var(--sm-by, 0px) - 50%)) rotate(calc(-0.8deg * var(--sm-k, 1))) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%)), calc(-1 * calc(var(--sm-by, 0px) - 50%))); }
+  100% { opacity: var(--sm-o, 1); transform: translateY(0px) translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%), calc(var(--sm-by, 0px) - 50%)) rotate(calc(0deg * var(--sm-k, 1))) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) / 2 - 50%)), calc(-1 * calc(var(--sm-by, 0px) - 50%))); }
+}
+/* Trang trí. */
+@keyframes sm-grow-tl {
+  0% { opacity: 0; transform: translate(calc(var(--sm-bx, 0px) - 50%), calc(var(--sm-by, 0px) - 50%)) rotate(calc(-12deg * var(--sm-k, 1))) scale(0.12) translate(calc(-1 * calc(var(--sm-bx, 0px) - 50%)), calc(-1 * calc(var(--sm-by, 0px) - 50%))); }
+  62% { opacity: var(--sm-o, 1); transform: translate(calc(var(--sm-bx, 0px) - 50%), calc(var(--sm-by, 0px) - 50%)) rotate(calc(2deg * var(--sm-k, 1))) scale(1.03) translate(calc(-1 * calc(var(--sm-bx, 0px) - 50%)), calc(-1 * calc(var(--sm-by, 0px) - 50%))); }
+  100% { opacity: var(--sm-o, 1); transform: translate(calc(var(--sm-bx, 0px) - 50%), calc(var(--sm-by, 0px) - 50%)) rotate(0deg) scale(1) translate(calc(-1 * calc(var(--sm-bx, 0px) - 50%)), calc(-1 * calc(var(--sm-by, 0px) - 50%))); }
+}
+@keyframes sm-grow-tr {
+  0% { opacity: 0; transform: translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%), calc(var(--sm-by, 0px) - 50%)) rotate(calc(12deg * var(--sm-k, 1))) scale(0.12) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%)), calc(-1 * calc(var(--sm-by, 0px) - 50%))); }
+  62% { opacity: var(--sm-o, 1); transform: translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%), calc(var(--sm-by, 0px) - 50%)) rotate(calc(-2deg * var(--sm-k, 1))) scale(1.03) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%)), calc(-1 * calc(var(--sm-by, 0px) - 50%))); }
+  100% { opacity: var(--sm-o, 1); transform: translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%), calc(var(--sm-by, 0px) - 50%)) rotate(0deg) scale(1) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%)), calc(-1 * calc(var(--sm-by, 0px) - 50%))); }
+}
+@keyframes sm-grow-bl {
+  0% { opacity: 0; transform: translate(calc(var(--sm-bx, 0px) - 50%), calc(var(--sm-by, 0px) + var(--sm-bh, 100%) - 50%)) rotate(calc(12deg * var(--sm-k, 1))) scale(0.12) translate(calc(-1 * calc(var(--sm-bx, 0px) - 50%)), calc(-1 * calc(var(--sm-by, 0px) + var(--sm-bh, 100%) - 50%))); }
+  62% { opacity: var(--sm-o, 1); transform: translate(calc(var(--sm-bx, 0px) - 50%), calc(var(--sm-by, 0px) + var(--sm-bh, 100%) - 50%)) rotate(calc(-2deg * var(--sm-k, 1))) scale(1.03) translate(calc(-1 * calc(var(--sm-bx, 0px) - 50%)), calc(-1 * calc(var(--sm-by, 0px) + var(--sm-bh, 100%) - 50%))); }
+  100% { opacity: var(--sm-o, 1); transform: translate(calc(var(--sm-bx, 0px) - 50%), calc(var(--sm-by, 0px) + var(--sm-bh, 100%) - 50%)) rotate(0deg) scale(1) translate(calc(-1 * calc(var(--sm-bx, 0px) - 50%)), calc(-1 * calc(var(--sm-by, 0px) + var(--sm-bh, 100%) - 50%))); }
+}
+@keyframes sm-grow-br {
+  0% { opacity: 0; transform: translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%), calc(var(--sm-by, 0px) + var(--sm-bh, 100%) - 50%)) rotate(calc(-12deg * var(--sm-k, 1))) scale(0.12) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%)), calc(-1 * calc(var(--sm-by, 0px) + var(--sm-bh, 100%) - 50%))); }
+  62% { opacity: var(--sm-o, 1); transform: translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%), calc(var(--sm-by, 0px) + var(--sm-bh, 100%) - 50%)) rotate(calc(2deg * var(--sm-k, 1))) scale(1.03) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%)), calc(-1 * calc(var(--sm-by, 0px) + var(--sm-bh, 100%) - 50%))); }
+  100% { opacity: var(--sm-o, 1); transform: translate(calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%), calc(var(--sm-by, 0px) + var(--sm-bh, 100%) - 50%)) rotate(0deg) scale(1) translate(calc(-1 * calc(var(--sm-bx, 0px) + var(--sm-bw, 100%) - 50%)), calc(-1 * calc(var(--sm-by, 0px) + var(--sm-bh, 100%) - 50%))); }
+}
+@keyframes sm-stamp {
+  0% { opacity: 0; transform: scale(calc(1 + 0.8 * var(--sm-k, 1))) rotate(-6deg); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  55% { opacity: var(--sm-o, 1); transform: scale(0.94) rotate(0deg); animation-timing-function: ease-out; }
+  70% { transform: scale(1.03) rotate(0deg); }
+  85% { transform: scale(0.99) rotate(0deg); }
+  100% { opacity: var(--sm-o, 1); transform: scale(1) rotate(0deg); }
+}
+@keyframes sm-leaf-fall {
+  0% { opacity: 0; transform: translate(calc(-20px * var(--sm-k, 1)), calc(-110px * var(--sm-k, 1))) rotate(calc(-18deg * var(--sm-k, 1))); }
+  20% { opacity: var(--sm-o, 1); transform: translate(calc(16px * var(--sm-k, 1)), calc(-80px * var(--sm-k, 1))) rotate(calc(12deg * var(--sm-k, 1))); }
+  45% { transform: translate(calc(-12px * var(--sm-k, 1)), calc(-45px * var(--sm-k, 1))) rotate(calc(-8deg * var(--sm-k, 1))); }
+  70% { transform: translate(calc(7px * var(--sm-k, 1)), calc(-16px * var(--sm-k, 1))) rotate(calc(4deg * var(--sm-k, 1))); }
+  100% { opacity: var(--sm-o, 1); transform: translate(0px, 0px) rotate(0deg); }
+}
+/* Đường cong riêng. Nhịp "như máy in", treo và lá rơi đổi hướng ở từng mốc, nên
+   êm hai đầu mỗi đoạn; phần còn lại dừng chậm như nhóm Mềm mại. */
+.sm-anim-emerge-down, .sm-anim-emerge-up, .sm-anim-emerge-left, .sm-anim-emerge-right { animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+.sm-anim-print-down, .sm-anim-print-up, .sm-anim-print-left, .sm-anim-print-right,
+.sm-anim-hang, .sm-anim-leaf-fall { animation-timing-function: ease-in-out; }
+.sm-anim-split-h, .sm-anim-split-v, .sm-anim-iris,
+.sm-anim-fly-down, .sm-anim-fly-up, .sm-anim-fly-left, .sm-anim-fly-right,
+.sm-anim-flash { animation-timing-function: cubic-bezier(0.16, 0.84, 0.28, 1); }
+.sm-anim-door-left, .sm-anim-door-right,
+.sm-anim-grow-tl, .sm-anim-grow-tr, .sm-anim-grow-bl, .sm-anim-grow-br { animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
+.sm-anim-develop { animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
+.sm-anim-colorize { animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+.sm-anim-emerge-down { animation-name: sm-emerge-down; animation-fill-mode: backwards; }
+.sm-anim-print-down { animation-name: sm-print-down; animation-fill-mode: backwards; }
+.sm-anim-emerge-up { animation-name: sm-emerge-up; animation-fill-mode: backwards; }
+.sm-anim-print-up { animation-name: sm-print-up; animation-fill-mode: backwards; }
+.sm-anim-emerge-left { animation-name: sm-emerge-left; animation-fill-mode: backwards; }
+.sm-anim-print-left { animation-name: sm-print-left; animation-fill-mode: backwards; }
+.sm-anim-emerge-right { animation-name: sm-emerge-right; animation-fill-mode: backwards; }
+.sm-anim-print-right { animation-name: sm-print-right; animation-fill-mode: backwards; }
+.sm-anim-split-h { animation-name: sm-split-h; animation-fill-mode: backwards; }
+.sm-anim-split-v { animation-name: sm-split-v; animation-fill-mode: backwards; }
+.sm-anim-iris { animation-name: sm-iris; animation-fill-mode: backwards; }
+.sm-anim-fly-down { animation-name: sm-fly-down; animation-fill-mode: backwards; }
+.sm-anim-fly-up { animation-name: sm-fly-up; animation-fill-mode: backwards; }
+.sm-anim-fly-left { animation-name: sm-fly-left; animation-fill-mode: backwards; }
+.sm-anim-fly-right { animation-name: sm-fly-right; animation-fill-mode: backwards; }
+.sm-anim-door-left { animation-name: sm-door-left; animation-fill-mode: backwards; }
+.sm-anim-door-right { animation-name: sm-door-right; animation-fill-mode: backwards; }
+.sm-anim-flash { animation-name: sm-flash; animation-fill-mode: backwards; }
+.sm-anim-develop { animation-name: sm-develop; animation-fill-mode: backwards; }
+.sm-anim-colorize { animation-name: sm-colorize; animation-fill-mode: backwards; }
+.sm-anim-hang { animation-name: sm-hang; animation-fill-mode: backwards; }
+.sm-anim-grow-tl { animation-name: sm-grow-tl; animation-fill-mode: backwards; }
+.sm-anim-grow-tr { animation-name: sm-grow-tr; animation-fill-mode: backwards; }
+.sm-anim-grow-bl { animation-name: sm-grow-bl; animation-fill-mode: backwards; }
+.sm-anim-grow-br { animation-name: sm-grow-br; animation-fill-mode: backwards; }
+.sm-anim-stamp { animation-name: sm-stamp; animation-fill-mode: backwards; }
+.sm-anim-leaf-fall { animation-name: sm-leaf-fall; animation-fill-mode: backwards; }
+
+/* Text effects.
+   The element box itself does not animate: every letter (or word) is its own
+   .sm-u, numbered through --i, and the step between two of them is carved out
+   of the element's duration over --n units — a long line and a short one both
+   finish on time. --sm-ud is how long one unit takes to arrive. */
+@keyframes sm-u-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sm-u-rise { from { opacity: 0; transform: translateY(calc(0.55em * var(--sm-k, 1))); } to { opacity: 1; transform: none; } }
+@keyframes sm-u-blur { from { opacity: 0; filter: blur(calc(6px * var(--sm-k, 1))); } to { opacity: 1; filter: none; } }
+.sm-txt .sm-w { white-space: nowrap; }
+.sm-txt .sm-u { display: inline-block; white-space: pre; }
+
+/* Danh sách trong khối chữ (`TextElement.list`, xem `text-list.ts`): mỗi dòng là
+   một `<div>` con, dấu đầu dòng vẽ bằng `::before` nên không nằm trong chữ.
+   Cùng luật cho trang khách và ô gõ tại chỗ của trình sửa — Enter trong ô gõ
+   sinh đúng một `<div>` mới, nên dấu mới hiện ngay lúc gõ. Căn trái
+   (`sm-list-hang`) thì dòng chữ dài xuống dòng thụt vào sau dấu; căn giữa /
+   phải thì dấu đứng sát trước chữ. Bề rộng cột dấu = `LIST_GUTTER_EM`. */
+.sm-list { counter-reset: sm-li; }
+.sm-list > div { counter-increment: sm-li; }
+.sm-list > div::before { display: inline-block; text-indent: 0; font-style: normal; text-decoration: none; margin-inline-end: 0.35em; }
+.sm-list-bullet > div::before { content: '\2022'; }
+.sm-list-number > div::before { content: counter(sm-li) '.'; font-variant-numeric: tabular-nums; }
+.sm-list-hang > div::before { margin-inline-end: 0; }
+/* Thụt âm chỉ cho dòng đầu của mục; ô ký tự của hiệu ứng chữ (inline-block) không được thừa hưởng. */
+.sm-list > div * { text-indent: 0; }
+.sm-list-hang.sm-list-bullet > div { padding-inline-start: 1.2em; text-indent: -1.2em; }
+.sm-list-hang.sm-list-bullet > div::before { width: 1.2em; }
+.sm-list-hang.sm-list-number > div { padding-inline-start: 1.8em; text-indent: -1.8em; }
+.sm-list-hang.sm-list-number > div::before { width: 1.8em; }
+.sm-anim-typewriter { --sm-ud: 0.02s; }
+.sm-anim-letters-fade, .sm-anim-letters-rise, .sm-anim-letters-blur { --sm-ud: 0.55s; }
+.sm-anim-words-rise, .sm-anim-words-fade { --sm-ud: 0.8s; }
+.sm-txt { --sm-step: clamp(0.012s, calc((var(--sm-dur, 2.6s) - var(--sm-ud, 0.5s)) / var(--n, 1)), 0.16s); }
+.sm-anim-words-rise .sm-txt, .sm-anim-words-fade .sm-txt { --sm-step: clamp(0.05s, calc((var(--sm-dur, 2.6s) - var(--sm-ud, 0.5s)) / var(--n, 1)), 0.4s); }
+.sm-anim-typewriter .sm-u,
+.sm-anim-letters-fade .sm-u,
+.sm-anim-letters-rise .sm-u,
+.sm-anim-letters-blur .sm-u,
+.sm-anim-words-rise .sm-u,
+.sm-anim-words-fade .sm-u {
+  animation-duration: var(--sm-ud, 0.5s);
+  animation-fill-mode: backwards;
+  animation-delay: calc(var(--sm-delay, 0s) + var(--i, 0) * var(--sm-step, 0.05s));
+  animation-timing-function: var(--sm-ease, cubic-bezier(0.22, 0.61, 0.36, 1));
+}
+.sm-anim-typewriter .sm-u { animation-name: sm-u-fade; animation-timing-function: steps(1, start); }
+.sm-anim-letters-fade .sm-u, .sm-anim-words-fade .sm-u { animation-name: sm-u-fade; }
+.sm-anim-letters-rise .sm-u, .sm-anim-words-rise .sm-u { animation-name: sm-u-rise; }
+.sm-anim-letters-blur .sm-u { animation-name: sm-u-blur; }
+
+/* Looping effects.
+   These live on an inner wrapper, not on .sm-el itself, because the element's
+   own transform belongs to the entrance — two animations on one property of
+   one box do not add up, the later one simply wins. Amplitudes are deliberately
+   small: this runs for the entire visit, and anything larger becomes a
+   distraction rather than a flourish. Only transform and opacity, so the GPU
+   carries them without repainting anything. */
+@keyframes sm-loop-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes sm-loop-float { 0%, 100% { transform: translateY(0) translateX(0); } 33% { transform: translateY(-5px) translateX(2px); } 66% { transform: translateY(3px) translateX(-2px); } }
+@keyframes sm-loop-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@keyframes sm-loop-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@keyframes sm-loop-heartbeat { 0%, 42%, 100% { transform: scale(1); } 14% { transform: scale(1.08); } 28% { transform: scale(1.02); } 36% { transform: scale(1.06); } }
+@keyframes sm-loop-spin { to { transform: rotate(360deg); } }
+@keyframes sm-loop-wiggle {
+  0%, 60%, 100% { transform: rotate(0); }
+  66% { transform: rotate(-4deg); } 72% { transform: rotate(4deg); }
+  78% { transform: rotate(-3deg); } 84% { transform: rotate(2deg); } 90% { transform: rotate(-1deg); }
+}
+@keyframes sm-loop-breathe { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.72; transform: scale(0.985); } }
+@keyframes sm-loop-pendulum { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes sm-loop-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  40% { opacity: 0.45; transform: scale(0.9); }
+  55% { opacity: 1; transform: scale(1.07); }
+  70% { transform: scale(1); }
+}
+@keyframes sm-loop-hop {
+  0%, 62%, 100% { transform: translateY(0); }
+  72% { transform: translateY(-12px); }
+  82% { transform: translateY(0); }
+  88% { transform: translateY(-4px); }
+  94% { transform: translateY(0); }
+}
+/* The wrapper itself stays in the tree even where animation is off (thumbnails,
+   the closed envelope) so switching modes never remounts the element's content;
+   only the named classes below move anything, and only they ask for a layer. */
+.sm-loop { display: block; width: 100%; height: 100%; }
+.sm-loop-bob, .sm-loop-float, .sm-loop-pulse, .sm-loop-sway,
+.sm-loop-heartbeat, .sm-loop-spin, .sm-loop-wiggle, .sm-loop-breathe,
+.sm-loop-pendulum, .sm-loop-twinkle, .sm-loop-hop { will-change: transform; }
+.sm-loop-bob { animation: sm-loop-bob 3.2s ease-in-out infinite; }
+.sm-loop-float { animation: sm-loop-float 6s ease-in-out infinite; }
+.sm-loop-pulse { animation: sm-loop-pulse 2.8s ease-in-out infinite; }
+.sm-loop-sway { animation: sm-loop-sway 4.2s ease-in-out infinite; transform-origin: 50% 0%; }
+.sm-loop-heartbeat { animation: sm-loop-heartbeat 1.8s ease-in-out infinite; }
+.sm-loop-spin { animation: sm-loop-spin 16s linear infinite; }
+.sm-loop-wiggle { animation: sm-loop-wiggle 3.4s ease-in-out infinite; }
+.sm-loop-breathe { animation: sm-loop-breathe 4.4s ease-in-out infinite; }
+.sm-loop-pendulum { animation: sm-loop-pendulum 3s ease-in-out infinite; transform-origin: 50% 0%; }
+.sm-loop-twinkle { animation: sm-loop-twinkle 2.6s ease-in-out infinite; }
+.sm-loop-hop { animation: sm-loop-hop 2.8s ease-out infinite; }
+
+@keyframes sm-loop-flutter {
+  0%, 100% { transform: skewX(0deg) scaleY(1); }
+  20% { transform: skewX(2.2deg) scaleY(0.992); }
+  45% { transform: skewX(-1.6deg) scaleY(1.004); }
+  70% { transform: skewX(1.1deg) scaleY(0.996); }
+}
+@keyframes sm-loop-nudge {
+  0%, 68%, 100% { transform: translateY(0px) scale(1) rotate(0deg); }
+  74% { transform: translateY(-5px) scale(1.04) rotate(0deg); }
+  80% { transform: translateY(0px) scale(0.985) rotate(0deg); }
+  85% { transform: translateY(0px) scale(1) rotate(-3deg); }
+  89% { transform: translateY(0px) scale(1) rotate(2.5deg); }
+  93% { transform: translateY(0px) scale(1) rotate(-1.5deg); }
+  97% { transform: translateY(0px) scale(1) rotate(0.5deg); }
+}
+/* Dải sáng nằm ở giữa một mặt nạ rộng gấp ba khối: vị trí 100% đặt nó ngoài mép
+   trái, 0% ngoài mép phải. Quét trong 30% đầu chu kỳ, còn lại đứng ngoài. */
+@keyframes sm-shine-sweep { 0% { mask-position: 100% 0; -webkit-mask-position: 100% 0; } 30%, 100% { mask-position: 0% 0; -webkit-mask-position: 0% 0; } }
+.sm-loop-flutter { animation: sm-loop-flutter 3.6s ease-in-out infinite; transform-origin: 50% 0%; will-change: transform; }
+.sm-loop-nudge { animation: sm-loop-nudge 3.8s ease-in-out infinite; will-change: transform; }
+.sm-loop-shine { position: relative; }
+.sm-shine { display: none; }
+.sm-loop-shine > .sm-shine {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.62;
+  filter: brightness(0) invert(1);
+  -webkit-mask-image: linear-gradient(105deg, transparent 43%, #000 50%, transparent 57%);
+  mask-image: linear-gradient(105deg, transparent 43%, #000 50%, transparent 57%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: sm-shine-sweep 4.2s ease-in-out infinite;
+}
+.sm-shine * { text-shadow: none !important; }
+/* Scroll-linked effects write translate / scale / opacity / rotate / clip-path from script. */
+.sm-loop[data-sfx] { will-change: translate, scale, opacity, rotate; }
+
+/* A section's moving background: a layer of its own, so it can travel without
+   repainting the section. Parallax needs the layer taller than the section by
+   twice the travel (60px, see BG_PARALLAX_PX) so it never shows an edge. */
+@keyframes sm-kenburns { from { transform: scale(1); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
+.sm-bg { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 0; pointer-events: none; }
+.sm-bg-parallax { top: -60px; bottom: -60px; will-change: translate; }
+.sm-bg-zoom { will-change: scale; }
+.sm-bg-ken-burns { animation: sm-kenburns 24s ease-in-out infinite alternate; will-change: transform; }
+
+/* Nền cả thiệp (xem CardBackdrop), nằm dưới mọi phần.
+   Có nó thì .sm-canvas thôi làm khung cuộn: overflow clip thay cho hidden, vì
+   sticky bám theo khung cuộn gần nhất, và một khung hidden không bao giờ cuộn
+   nên lớp "đứng yên theo màn hình" sẽ trôi theo thiệp. Trình duyệt chưa biết clip
+   đọc dòng hidden phía trước: nền trôi theo nội dung, không có gì vỡ.
+   Khung sticky cao một màn hình, chia cho tỉ lệ thu nhỏ của tấm thiệp
+   (--sm-card-scale, do CardFit / trình sửa đặt) để vẫn phủ kín khi thiệp bị thu. */
+.sm-canvas.sm-has-backdrop { overflow: hidden; overflow: clip; }
+.sm-backdrop { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; overflow: clip; }
+.sm-backdrop-view { position: sticky; top: 0; width: 100%; height: calc(100vh / var(--sm-card-scale, 1)); height: calc(100lvh / var(--sm-card-scale, 1)); }
+.sm-bg-fill { position: absolute; inset: 0; overflow: hidden; }
+/* Thiệp đang bị thu phóng (điện thoại): sticky trôi lệch, script tự dời lớp này. */
+.sm-backdrop-view.sm-backdrop-follow { position: absolute; top: 0; left: 0; will-change: transform; }
+
+/* Respect the OS setting; motion sensitivity is common enough to matter.
+   Matched by prefix rather than listed, so an effect added later cannot slip
+   past it. Scroll-linked motion is switched off in script for the same reason. */
+@media (prefers-reduced-motion: reduce) {
+  /* Also !important — the base rule is, and without this the pending state
+     would win and leave every animated block invisible for these guests. */
+  .sm-anim-pending { opacity: var(--sm-o, 1) !important; }
+  .sm-el[class*="sm-anim-"], .sm-txt .sm-u { animation: none !important; }
+  .sm-loop[class*="sm-loop-"], .sm-bg-ken-burns { animation: none !important; }
+  /* Vệt sáng chạy trên bản sao bên trong lớp bọc, không trên chính lớp bọc. */
+  .sm-shine { display: none !important; }
+}
+/**
+ * The music button is pinned to the top-right corner rather than placed by its
+ * stored x/y.
+ *
+ * The default is 'absolute', which anchors it to the nearest positioned
+ * ancestor — the section it lives in. That is what the editor canvas and every
+ * static thumbnail want: a fixed button inside a scaled-down card escapes it
+ * and floats over the surrounding page.
+ */
+.sm-el.sm-music-pin {
+  position: absolute;
+  top: 12px;
+  left: auto;
+  right: 12px;
+  bottom: auto;
+  /* Trên cả khối tràn (1000 + z) — xem SPILL_Z_BASE. */
+  z-index: 2000;
+}
+/**
+ * Trang xem thiệp không vẽ nút nhạc bên trong thiệp nữa.
+ *
+ * Thiệp ở đó nằm trong một khung có `transform: scale` (xem `CardFit`) để
+ * khớp từng pixel với editor, mà một tổ tiên có `transform` sẽ trở thành khối
+ * chứa của mọi con `position: fixed` — nút nhạc sẽ neo theo thiệp và bị thu
+ * nhỏ theo, thay vì đứng yên một góc màn hình. Nên `ViewerClient` dựng lại
+ * đúng nút đó ở ngoài khung, bằng chính phần tử nhạc của tác giả, và bản
+ * trong thiệp bị ẩn đi. Không mất gì: ở chế độ xem, nút này vốn đã bị ghim vào
+ * góc chứ không đứng ở vị trí tác giả đặt.
+ *
+ * Nút đặt tự do (`.sm-music-free`) thì vẫn vẽ trong thiệp — chỗ đứng của nó là
+ * một phần thiết kế — và bản nổi ngoài khung chỉ hiện khi nó đã khuất.
+ */
+.sm-viewer-page .sm-el.sm-music-pin {
+  display: none;
+}
+/* Thiệp chưa chọn bài: nút ghim đã không có ở đâu cả, nút tự do cũng thế — một
+   cái nút trông bấm được mà bấm không ra gì là thứ tệ hơn không có nút. */
+.sm-viewer-page--silent .sm-el.sm-music-free {
+  display: none;
+}
+
+/**
+ * Nút nhạc nổi của trang xem thiệp — bản được dựng ngoài khung thiệp.
+ *
+ * 'right' nhích bằng max() để nút bám mép thiệp chứ không bám mép cửa sổ: thiệp
+ * rộng tối đa 420px và nằm giữa, nên trên desktop một 'right: 12px' phẳng sẽ
+ * đẩy nút ra tít ngoài lề.
+ *
+ * Lớp lấy từ thang chung của app (--z-card-chrome = 35): đủ cao để nổi trên
+ * thiệp và trên hiệu ứng rơi, nhưng nằm dưới thanh lời chúc, dải xem trước,
+ * popup hộp mừng cưới và màn mở thiệp. Con số cũ (9998) đè lên tất cả, kể cả
+ * popup đăng nhập khi thiệp được nhúng vào trang khác.
+ */
+.sm-music-float {
+  position: fixed;
+  top: 12px;
+  right: max(12px, calc(50vw - 210px + 12px));
+  z-index: var(--z-card-chrome, 35);
+}
+/* Ở chế độ xem trước, dải cảnh báo chiếm đúng dải trên cùng — đẩy nút nhạc
+   xuống dưới nó thay vì để hai thứ chồng lên nhau. */
+.sm-viewer-page--preview .sm-music-float {
+  top: calc(12px + var(--sm-preview-banner-h, 28px));
+}
+/**
+ * Nút góc lúc nút đặt tự do trên thiệp đang nằm trong tầm mắt.
+ *
+ * Mờ đi rồi mới ẩn hẳn chứ không gỡ khỏi cây: `visibility` trễ đúng bằng nhịp mờ
+ * nên nút vẫn thấy được trong lúc tan, và khi đã ẩn thì không nhận cú chạm,
+ * không nhận tiêu điểm bàn phím, không bị trình đọc màn hình đọc ra — khách chỉ
+ * có một nút để bấm, là nút họ đang nhìn thấy trên thiệp.
+ */
+.sm-music-float {
+  transition: opacity 0.25s ease, visibility 0s linear 0s;
+}
+.sm-music-float.sm-music-float--away {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+/* The music button's glyph turns while a track plays — one revolution every 6s,
+   linear so it never appears to stall at the top of each turn. Slow on purpose:
+   the button sits over a wedding photo for the whole visit, and anything brisker
+   reads as a loading spinner. Lives here rather than in the web app's stylesheet
+   because the same button is drawn by the server-rendered viewer, which never
+   loads that file. */
+@keyframes sm-music-spin { to { transform: rotate(360deg); } }
+.sm-music-spin { animation: sm-music-spin 6s linear infinite; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: reduce) {
+  /* Motion is the play/pause cue, so silence still has to look different:
+     the muted glyph is a distinct shape, not just a stopped version of this. */
+  .sm-music-spin { animation: none; }
+}
+/**
+ * Khối tiện ích: xác nhận tham dự, sổ lời chúc, hộp mừng cưới.
+ *
+ * Nội dung ba khối này do ứng dụng chủ cắm vào — trang xem cắm biểu mẫu thật,
+ * trình chỉnh sửa cắm bản tĩnh — nên diện mạo được rót xuống bằng biến CSS đặt
+ * trên khung bọc (xem `widgetStyleCss`), còn cách vẽ thì viết một lần ở đây.
+ * Nhờ vậy hai bên không thể lệch nhau, và không nơi nào còn giữ bảng màu riêng.
+ *
+ * Mọi biến đều có giá trị dự phòng đúng bằng diện mạo cũ, nên nếu vì lý do gì
+ * đó khung bọc không kịp đặt biến, khối vẫn hiện ra như trước chứ không trơ
+ * khung.
+ */
+.sm-widget-title {
+  color: var(--sm-w-title-color, inherit);
+  font-size: var(--sm-w-title-size, 20px);
+  text-align: var(--sm-w-title-align, center);
+  font-family: var(--sm-w-title-font, inherit);
+  font-weight: 600;
+  width: 100%;
+}
+.sm-widget-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-w-gap, 10px);
+  width: 100%;
+  color: var(--sm-w-text-color, inherit);
+  font-size: var(--sm-w-font-size, 14px);
+  font-family: var(--sm-w-body-font, inherit);
+}
+.sm-widget-label {
+  color: var(--sm-w-label-color, inherit);
+  font-size: calc(var(--sm-w-font-size, 14px) - 1px);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.sm-widget-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  font-size: var(--sm-w-font-size, 14px);
+  font-family: var(--sm-w-body-font, inherit);
+  background: var(--sm-w-input-bg, #ffffff);
+  border: 1px solid var(--sm-w-input-border, #d6d3d1);
+  border-radius: var(--sm-w-input-radius, 0px);
+  color: var(--sm-w-input-color, inherit);
+}
+.sm-widget-input:focus-visible {
+  outline: 2px solid var(--sm-w-button-bg, #5c1a21);
+  outline-offset: 1px;
+}
+/* Trên màn cảm ứng, ô nhập không bao giờ nhỏ hơn 16px — dù chủ thiệp chọn cỡ
+   chữ nào cho khối. Dưới ngưỡng đó, Safari phóng to cả trang khi khách chạm vào
+   ô: tấm thiệp nhảy một nấc, và khách phải tự thu lại bằng hai ngón mới đọc
+   tiếp được. Chỉ chạm tới ô nhập, nên phần còn lại của thiết kế giữ nguyên. */
+@media (pointer: coarse) {
+  .sm-widget-input { font-size: max(16px, var(--sm-w-font-size, 14px)); }
+}
+.sm-widget-button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-size: var(--sm-w-font-size, 14px);
+  font-family: var(--sm-w-body-font, inherit);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  background: var(--sm-w-button-bg, #5c1a21);
+  color: var(--sm-w-button-color, #ffffff);
+  border: 0;
+  border-radius: var(--sm-w-button-radius, 0px);
+}
+.sm-widget-button[disabled] { opacity: 0.65; cursor: default; }
+/* Ô chọn nhiều dòng và ô một dòng dùng chung .sm-widget-input; chỉ khác chỗ
+   được phép kéo giãn. */
+textarea.sm-widget-input { resize: vertical; }
+.sm-widget-choice { display: flex; flex-direction: column; gap: 4px; }
+.sm-widget-choice label { display: flex; gap: 6px; align-items: center; font-size: var(--sm-w-font-size, 14px); }
+/* Ô tick và nút tròn theo màu nút gửi, nếu không chúng vẫn là màu xanh mặc
+   định của trình duyệt giữa một tấm thiệp tông ấm. */
+.sm-widget-choice input { accent-color: var(--sm-w-button-bg, #5c1a21); }
+.sm-widget-error { color: #dc2626; font-size: calc(var(--sm-w-font-size, 14px) - 2px); }
+.sm-widget-note { font-size: calc(var(--sm-w-font-size, 14px) - 1px); text-align: center; opacity: 0.75; }
+/* Nút "Xem thực đơn" dưới nhãn ô vai trò Thực đơn: theo màu nút gửi, nhưng là
+   một dòng chữ gạch chân chứ không phải nút thứ hai — trên thiệp chỉ có đúng
+   một nút để bấm gửi. Vùng chạm cao 32px dù chữ nhỏ. */
+.sm-widget-menu-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin: -4px 0 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: calc(var(--sm-w-font-size, 14px) - 1px);
+  font-weight: 600;
+  color: var(--sm-w-button-bg, #5c1a21);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sm-widget-menu-link:focus-visible {
+  outline: 2px solid var(--sm-w-button-bg, #5c1a21);
+  outline-offset: 2px;
+}
+.sm-widget-menu-link svg { flex-shrink: 0; }
+
+/**
+ * Đổi giữa biểu mẫu và lời cảm ơn mà không xê dịch một pixel nào trên thiệp.
+ *
+ * Hai tấm nằm chồng trong **cùng một ô lưới**, nên khung cao bằng tấm cao nhất
+ * — tức là bằng biểu mẫu — và giữ nguyên chiều cao ấy suốt. Khách bấm gửi thì
+ * biểu mẫu nhạt đi, lời cảm ơn đậm lên tại chỗ; không có gì co lại, nên cũng
+ * không có gì bên dưới phải trượt.
+ *
+ * Bản trước cho khung co từ ~300px xuống ~80px. Nhìn riêng khối thì mượt, nhưng
+ * **phần thiệp** thì không co theo: chiều cao phần là `max(minHeight, đáy nội
+ * dung)` và mọi phần dựng trong trình chỉnh sửa đều mang sẵn `minHeight`. Chỗ
+ * chênh 200px ấy rơi xuống thành một mảng trắng dưới lời cảm ơn — trông như
+ * thiệp bị hụt mất một khúc. Giữ nguyên chiều cao là cách chữa gọn nhất, và nó
+ * nằm trọn trong khối này chứ không phải sửa bộ máy bố cục của mọi thiệp.
+ *
+ * Vì thế tấm đã ẩn **vẫn phải chiếm chỗ**: `visibility: hidden` giấu nó đi
+ * nhưng giữ lại đúng khoảng nó chiếm, còn tháo hẳn khỏi cây là mảng trắng quay
+ * lại ngay. Đó cũng là thứ khiến nó rời khỏi thứ tự Tab — nếu không, khách dùng
+ * bàn phím sẽ lạc vào một biểu mẫu đã gửi mà họ không nhìn thấy.
+ */
+.sm-widget-swap { width: 100%; display: grid; }
+.sm-widget-swap-pane {
+  /* Cùng một ô: đây là thứ giữ cho khung không đổi cỡ. */
+  grid-area: 1 / 1;
+  /* Tấm ngắn hơn canh giữa chỗ tấm cao để lại, thay vì dính lên mép trên. */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms ease, visibility 0s linear 260ms;
+}
+.sm-widget-swap-pane[data-shown='true'] {
+  opacity: 1;
+  visibility: visible;
+  /*
+   * Hai tấm mờ chồng lên nhau, cố ý.
+   *
+   * Bản đầu cho tấm mới chờ tấm cũ mờ hẳn rồi mới đậm dần — nghe thì gọn, nhưng
+   * chặng giữa là một khung **trắng trơn**: cái cũ đi rồi, cái mới chưa tới.
+   * Trắng trơn giữa chừng đọc ra là "đang tải" hoặc "vừa hỏng cái gì", đúng thứ
+   * mà cả việc này sinh ra để tránh.
+   */
+  transition: opacity 240ms ease 40ms, visibility 0s;
+}
+.sm-widget-done { width: 100%; text-align: center; padding: 24px 0; font-family: var(--sm-w-body-font, inherit); }
+@media (prefers-reduced-motion: reduce) {
+  /* Phải kể tên cả `[data-shown='true']`, không được rút gọn còn mỗi lớp. Câu
+     lệnh @media không cộng thêm độ ưu tiên nào, nên một dòng
+     `.sm-widget-swap-pane { transition: none }` thua chính cái nó định tắt và
+     tấm đang mở vẫn chạy đủ hoạt ảnh: người bật "giảm chuyển động" vẫn thấy
+     nguyên, còn ảnh chụp trước–sau thì không phân biệt được. */
+  .sm-widget-swap-pane,
+  .sm-widget-swap-pane[data-shown='true'] { transition: none; }
+}
+
+.sm-countdown { display: flex; gap: 8px; justify-content: center; width: 100%; }
+.sm-countdown-box { text-align: center; min-width: 56px; padding: 8px 4px; background: rgba(0,0,0,0.06); }
+.sm-countdown-num { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.sm-countdown-label { font-size: 11px; opacity: 0.75; }
+.sm-gallery-grid { display: grid; width: 100%; }
+.sm-gallery-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Staggered ("so le") album: each photo keeps its own aspect ratio and flows
+   under the one above it in the same column, so portraits and landscapes
+   interlock instead of being cropped to a uniform grid. */
+.sm-gallery-masonry { width: 100%; }
+.sm-gallery-masonry img { width: 100%; display: block; object-position: center; break-inside: avoid; -webkit-column-break-inside: avoid; }
+.sm-gallery-masonry img:last-child { margin-bottom: 0; }
+/* Scrollbar hidden on purpose: a grey track cutting across the bottom of a
+   wedding photo strip looks like a defect. Swipe, wheel and the editor's arrow
+   buttons all still scroll it. */
+.sm-gallery-carousel { display: flex; overflow-x: auto; width: 100%; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; }
+.sm-gallery-carousel::-webkit-scrollbar { display: none; }
+.sm-gallery-carousel img { scroll-snap-align: center; display: block; }
+/* Album photos open a full-screen viewer when the guest taps them (PhotoLightbox
+   binds the click in the app). The cursor is the only affordance saying so.
+   Harmless in the editor, where the wrapper makes the photo pointer-transparent
+   and the author never sees this cursor. */
+[data-sm-photo] { cursor: zoom-in; }
+
+.sm-gal { width: 100%; position: relative; }
+.sm-gal figure { margin: 0; }
+.sm-gal-ph {
+  position: relative; overflow: hidden; width: 100%;
+  border-radius: var(--g-radius, 0); border: var(--g-border, none); box-shadow: var(--g-shadow, none);
+  box-sizing: border-box; background: rgba(0, 0, 0, 0.04);
+}
+.sm-gal-ph img { max-width: none; max-height: none; }
+.sm-gal-cell { display: block; min-width: 0; }
+.sm-gal-cell--fill { position: relative; }
+.sm-gal-cap {
+  display: block; text-align: center; padding: 6px 4px 0; line-height: 1.35;
+  font-size: var(--g-cap-size, 13px); color: var(--g-cap-color, inherit); font-family: var(--g-cap-font, inherit);
+  overflow-wrap: anywhere;
+}
+.sm-gal-cap-over {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 7px; line-height: 1.3; text-align: center;
+  font-size: var(--g-cap-size, 12px); color: var(--g-cap-color, #fff); font-family: var(--g-cap-font, inherit);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)); pointer-events: none; overflow-wrap: anywhere;
+}
+
+/* Lưới, polaroid. */
+.sm-gal-grid { display: grid; width: 100%; }
+/* So le, tỉ lệ thật: nhiều cột, ảnh chảy dưới ảnh trên cùng cột. */
+.sm-gal-cols { width: 100%; }
+.sm-gal-cols .sm-gal-cell { break-inside: avoid; -webkit-column-break-inside: avoid; }
+/* Collage: các khối ghép xếp dọc, mỗi khối là một lưới chia đều. */
+.sm-gal-collage { display: flex; flex-direction: column; width: 100%; }
+.sm-gal-block { display: grid; width: 100%; }
+.sm-gal-block .sm-gal-ph { height: 100%; }
+
+/* Polaroid: tấm ảnh in viền trắng, đáy dày để viết tay. */
+.sm-gal-pol { background: #fff; padding: 6% 6% 0; box-shadow: var(--g-shadow, none); position: relative; }
+.sm-gal-pol .sm-gal-ph { box-shadow: none; }
+.sm-gal-pol-cap {
+  display: block; min-height: 2.2em; padding: 0.45em 2px 0.55em; text-align: center; line-height: 1.25;
+  font-size: var(--g-cap-size, 14px); color: var(--g-cap-color, #4A3B36); font-family: var(--g-cap-font, inherit);
+  overflow-wrap: anywhere;
+}
+
+/* Khung chung của các kiểu trượt — mốc cho mũi tên, bộ đếm, thanh tiến độ. */
+.sm-gal-frame { position: relative; width: 100%; }
+/* Trượt ngang, dải phim. Thanh cuộn ẩn: một vạch xám cắt ngang ảnh cưới trông như lỗi. */
+.sm-gal-track {
+  display: flex; align-items: flex-start; width: 100%; overflow-x: auto; position: relative;
+  scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain;
+}
+.sm-gal-track::-webkit-scrollbar { display: none; }
+/* Trôi liền: hít vào ảnh sẽ giật lùi từng nhịp. */
+.sm-gal-track[data-flow] { scroll-snap-type: none; }
+.sm-gal-slide { flex-grow: 0; flex-shrink: 0; scroll-snap-align: center; min-width: 0; }
+.sm-gal-slide:last-child { margin-right: 0 !important; }
+/* Dải phim: nền tối, hai hàng lỗ ở mép trên và mép dưới. */
+.sm-gal-film { background: #221C1A; padding: 16px 0; border-radius: 3px; }
+.sm-gal-film::before, .sm-gal-film::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 7px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 255, 255, 0.82) 7px 15px, transparent 15px 22px);
+}
+.sm-gal-film::before { top: 4px; }
+.sm-gal-film::after { bottom: 4px; }
+.sm-gal-film .sm-gal-track { padding: 0 6px; box-sizing: border-box; }
+.sm-gal-film .sm-gal-ph { border-radius: var(--g-radius, 2px); }
+
+/* Trình chiếu, coverflow, chồng thẻ: các ảnh chồng lên nhau trong một khung. */
+.sm-gal-stage { overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sm-gal-sl { position: absolute; }
+.sm-gal-sl-in { position: relative; width: 100%; height: 100%; }
+.sm-gal-sl .sm-gal-ph { height: 100%; }
+.sm-gal-stage--slideshow { border-radius: var(--g-radius, 0); }
+.sm-gal-stage--slideshow .sm-gal-sl { inset: 0; }
+.sm-gal-stage--slideshow .sm-gal-ph { border-radius: 0; }
+.sm-gal-sl--fade, .sm-gal-sl--kenburns { opacity: 0; transition: opacity 0.9s ease; }
+.sm-gal-sl--fade.is-on, .sm-gal-sl--kenburns.is-on { opacity: 1; z-index: 1; }
+.sm-gal-sl--slide { transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); }
+/* Phóng chậm: hai tên hiệu ứng y hệt nhau, luân phiên theo lần lên khung (kb0 / kb1) — lên lại
+   là đổi tên nên chạy lại từ đầu; ảnh vừa rời khung (is-prev) giữ tên nên phóng tiếp lúc mờ đi. */
+.sm-gal-sl--kenburns.kb0:is(.is-on, .is-prev) .sm-gal-sl-in { animation: sm-gal-kb0 9s ease-out both; }
+.sm-gal-sl--kenburns.kb1:is(.is-on, .is-prev) .sm-gal-sl-in { animation: sm-gal-kb1 9s ease-out both; }
+@keyframes sm-gal-kb0 { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes sm-gal-kb1 { from { transform: scale(1); } to { transform: scale(1.12); } }
+.sm-gal-stage--coverflow { perspective: 900px; overflow: hidden; }
+.sm-gal-stage--coverflow .sm-gal-sl {
+  left: 50%; top: 3.7%; height: 92.6%;
+  transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease;
+}
+.sm-gal-stage--stack { overflow: visible; }
+.sm-gal-stage--stack .sm-gal-sl {
+  left: 50%; top: 2%; height: 86.2%; transform-origin: 50% 90%;
+  transition: transform 0.36s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.36s ease;
+}
+.sm-gal-stage--stack .sm-gal-ph { box-shadow: var(--g-shadow, 0 6px 18px rgba(30, 20, 15, 0.2)); }
+.sm-gal-cap--active { padding-top: 8px; }
+
+/* Băng chuyền: dải gồm hai nửa giống hệt nhau, chạy hết một nửa thì lặp. */
+.sm-gal-mqs { display: flex; flex-direction: column; width: 100%; }
+.sm-gal-mq { overflow: hidden; width: 100%; }
+/* Băng chuyền đứng yên (máy giảm chuyển động): khách tự vuốt xem tiếp. */
+.sm-gal-mq[data-static] { overflow-x: auto; scrollbar-width: none; }
+.sm-gal-mq[data-static]::-webkit-scrollbar { display: none; }
+.sm-gal-mq-track { display: flex; align-items: flex-start; width: 100%; }
+.sm-gal-mq-track[data-run] { animation: sm-gal-mq 20s linear infinite; will-change: transform; }
+.sm-gal-mqs[data-paused] .sm-gal-mq-track { animation-play-state: paused; }
+@keyframes sm-gal-mq { from { transform: translateX(0); } to { transform: translateX(var(--mq-to, -50%)); } }
+
+/* Điều hướng. */
+.sm-gal-arrow {
+  position: absolute; top: 50%; z-index: 30; width: 30px; height: 30px; margin-top: -15px; padding: 0;
+  display: flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sm-gal-arrow--prev { left: 6px; }
+.sm-gal-arrow--next { right: 6px; }
+.sm-gal-arrow--light { background: rgba(255, 255, 255, 0.92); color: #2B211E; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+.sm-gal-arrow--clear { background: rgba(0, 0, 0, 0.18); color: #fff; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.sm-gal-arrow--theme { background: var(--g-accent, #5C1A21); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+.sm-gal-dots { display: flex; justify-content: center; align-items: center; gap: 6px; padding-top: 9px; flex-wrap: wrap; }
+.sm-gal-dot {
+  width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--g-accent, #5C1A21); opacity: 0.28; transition: width 0.25s ease, opacity 0.25s ease;
+}
+.sm-gal-dot.is-on { width: 18px; opacity: 1; }
+.sm-gal-count {
+  position: absolute; top: 8px; right: 8px; z-index: 30; padding: 2px 8px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5); color: #fff; font: 600 11px/1.5 system-ui, sans-serif; pointer-events: none;
+}
+.sm-gal-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 30; background: rgba(255, 255, 255, 0.35); pointer-events: none; }
+.sm-gal-progress > span { display: block; height: 100%; width: 0; background: var(--g-accent, #fff); animation: sm-gal-progress 3s linear both; }
+@keyframes sm-gal-progress { from { width: 0; } to { width: 100%; } }
+
+/* Ảnh lần lượt hiện khi khách cuộn tới. */
+.sm-gal[data-reveal] .sm-gal-cell { opacity: 0; }
+.sm-gal[data-reveal][data-in] .sm-gal-cell {
+  animation-duration: var(--g-rd, 0.8s); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); animation-fill-mode: both;
+  animation-delay: calc(var(--gi, 0) * var(--g-rs, 0.15s));
+}
+.sm-gal[data-reveal='fade'][data-in] .sm-gal-cell { animation-name: sm-gal-r-fade; }
+.sm-gal[data-reveal='up'][data-in] .sm-gal-cell { animation-name: sm-gal-r-up; }
+.sm-gal[data-reveal='zoom'][data-in] .sm-gal-cell { animation-name: sm-gal-r-zoom; }
+.sm-gal[data-reveal='blur'][data-in] .sm-gal-cell { animation-name: sm-gal-r-blur; }
+@keyframes sm-gal-r-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sm-gal-r-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes sm-gal-r-zoom { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: none; } }
+@keyframes sm-gal-r-blur { from { opacity: 0; filter: blur(10px); } to { opacity: 1; filter: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-gal[data-reveal] .sm-gal-cell, .sm-gal[data-reveal][data-in] .sm-gal-cell { opacity: 1; animation: none; }
+  .sm-gal-mq-track[data-run] { animation: none; }
+  .sm-gal-sl--kenburns .sm-gal-sl-in { animation: none !important; }
+}
+/**
+ * Chữ ký trên thiệp miễn phí — và là một **liên kết**, không phải một dòng chữ.
+ *
+ * Mỗi thiệp miễn phí được xem tới 300 lượt, và mỗi lượt là một người đang cầm
+ * điện thoại nhìn đúng sản phẩm này đang chạy thật. Suốt thời gian nó còn là
+ * một thẻ div trơ, toàn bộ lượt xem ấy không đi tới đâu được.
+ *
+ * text-decoration phải tắt tay: trình duyệt gạch chân mọi thẻ a, và một gạch
+ * chân ở đây biến chữ ký thành thứ trông như lỗi hiển thị trên tấm thiệp cưới.
+ * Màu thì đã là trắng sẵn nên không bị màu liên kết mặc định chiếm.
+ *
+ * (Không dùng dấu nháy ngược trong khối này: cả tệp là một template literal,
+ * nên một dấu nháy ngược lạc vào đây sẽ cắt đứt chuỗi CSS.)
+ */
+.sm-watermark { position: fixed; bottom: 12px; right: 12px; z-index: var(--z-watermark, 46); background: rgba(0,0,0,0.65); color: #fff; font-size: 11px; padding: 5px 10px; border-radius: 999px; font-family: system-ui, sans-serif; text-decoration: none; }
+.sm-watermark:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---- Vẽ nét: hiệu ứng xuất hiện ----
+   sweep: mặt nạ trượt từ phải sang trái để lộ khối từ trái qua phải. Mặt nạ
+   nằm cả trong keyframe (không ở luật tĩnh) nên chạy xong là gỡ hẳn — không
+   cắt bóng đổ hay nét chữ thư pháp nhô ra ngoài khung về sau.
+   ink: nét bút chạy dọc viền (đường có pathLength=1), rồi hình được tô. Khung
+   chạy một keyframe không làm gì để animationend vẫn tới như mọi hiệu ứng. */
+@keyframes sm-draw-sweep {
+  from { -webkit-mask-image: linear-gradient(100deg, #000 40%, transparent 60%); mask-image: linear-gradient(100deg, #000 40%, transparent 60%); -webkit-mask-size: 250% 100%; mask-size: 250% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-image: linear-gradient(100deg, #000 40%, transparent 60%); mask-image: linear-gradient(100deg, #000 40%, transparent 60%); -webkit-mask-size: 250% 100%; mask-size: 250% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+}
+@keyframes sm-draw-host { from { opacity: var(--sm-o, 1); } to { opacity: var(--sm-o, 1); } }
+@keyframes sm-draw-ink { 0% { opacity: 1; stroke-dashoffset: 1; } 62% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+@keyframes sm-draw-paint { 0%, 55% { opacity: 0; } 100% { opacity: 1; } }
+.sm-anim-draw { animation-fill-mode: backwards; animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+.sm-anim-draw[data-sm-draw="sweep"] { animation-name: sm-draw-sweep; }
+.sm-anim-draw[data-sm-draw="ink"] { animation-name: sm-draw-host; }
+.sm-draw-ink { opacity: 0; fill: none; stroke-dasharray: 1 1; pointer-events: none; }
+.sm-anim-draw .sm-draw-ink { animation: sm-draw-ink var(--sm-dur, 2.6s) cubic-bezier(0.45, 0, 0.25, 1) var(--sm-delay, 0s) backwards; }
+.sm-anim-draw .sm-draw-paint { animation: sm-draw-paint var(--sm-dur, 2.6s) linear var(--sm-delay, 0s) backwards; }
+
+/* ---- Vẽ nét theo cuộn ----
+   Bộ máy đặt sẵn từng con số (--sm-dpm/-dpo/-dpi/-dpp) và chỉ bật class khi
+   còn đang vẽ dở — vẽ xong thì mặt nạ được gỡ, như bản xuất hiện. */
+.sm-dsc-on[data-sm-draw="sweep"] { -webkit-mask-image: linear-gradient(100deg, #000 40%, transparent 60%); mask-image: linear-gradient(100deg, #000 40%, transparent 60%); -webkit-mask-size: 250% 100%; mask-size: 250% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: var(--sm-dpm, 0%) 0; mask-position: var(--sm-dpm, 0%) 0; }
+.sm-dsc-on .sm-draw-ink { opacity: var(--sm-dpi, 0); stroke-dashoffset: var(--sm-dpo, 0); }
+.sm-dsc-on .sm-draw-paint { opacity: var(--sm-dpp, 1); }
+
+/* ---- Chữ sáng dần ---- */
+[data-sm-lit] .sm-txt .sm-u, [data-sm-lit] .sm-txt .sm-w { transition: opacity 0.15s linear; }
+
+/* ---- Chạy theo đường ----
+   Mốc: mờ bằng filter chứ không bằng opacity — opacity là của hiệu ứng xuất
+   hiện và của độ trong suốt tác giả đặt; filter: opacity() nhân thêm vào chúng
+   chứ không đè. Nảy bằng thuộc tính scale, cũng vì cùng lý do. */
+.sm-ms { transition: filter 0.45s ease, scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.sm-ms.sm-ms-dim { filter: opacity(0.35); }
+.sm-ms.sm-ms-pop { scale: 1.08; }
+/* Đoạn đã đi qua và vệt sáng vẽ trong hệ toạ độ của chính đường kẻ — đường
+   luôn nằm ngang giữa khối, góc xoay là của khung. */
+.sm-el[data-sm-track="color"]::before {
+  content: ""; position: absolute; top: 50%; translate: 0 -50%; pointer-events: none; border-radius: 999px;
+  height: var(--sm-tw, 2px); left: calc(var(--sm-ta, 0) * 100%); width: calc((var(--sm-tb, 0) - var(--sm-ta, 0)) * 100%);
+  background: var(--sm-tc, #5C1A21);
+}
+.sm-el[data-sm-track="draw"] {
+  -webkit-mask-image: linear-gradient(to right, transparent calc(var(--sm-ta, 0) * 100%), #000 calc(var(--sm-ta, 0) * 100%), #000 calc(var(--sm-tb, 0) * 100%), transparent calc(var(--sm-tb, 0) * 100%));
+  mask-image: linear-gradient(to right, transparent calc(var(--sm-ta, 0) * 100%), #000 calc(var(--sm-ta, 0) * 100%), #000 calc(var(--sm-tb, 0) * 100%), transparent calc(var(--sm-tb, 0) * 100%));
+}
+.sm-el[data-sm-glow]::after {
+  content: ""; position: absolute; top: 50%; translate: 0 -50%; pointer-events: none; border-radius: 999px; filter: blur(1.5px);
+  height: calc(var(--sm-tw, 2px) + 5px); left: calc(var(--sm-ga, 0) * 100%); width: calc((var(--sm-gb, 0) - var(--sm-ga, 0)) * 100%);
+  background: linear-gradient(var(--sm-gd, to right), transparent, var(--sm-gc, #F1D58F));
+}
+[data-sm-path] { will-change: translate; }
+[data-sm-path] > .sm-loop { will-change: rotate; }
+.sm-path-ghost { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; will-change: translate, opacity; }
+.sm-path-ghost-body { display: block; width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-anim-draw .sm-draw-ink, .sm-anim-draw .sm-draw-paint { animation: none !important; }
+  .sm-ms { transition: none; }
+  .sm-path-ghost { display: none; }
+}
+@font-face{font-family:'MTD SpringVibes Floral Light';src:url(fonts/3a97f1b65df0e7e0.woff2)}
 @font-face{font-family:'1FTV VIP Riuka';src:url(fonts/dc7e0b9fe9e2a944.woff2)}
 @font-face{font-family:'iCiel Showcase Sans';src:url(fonts/66dc24660734edbc.woff2)}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/6edb69c721b23834.woff2);font-weight:100 900}
@@ -46,6 +1086,26 @@
   src: url(fonts/d321cac4b9c13e.woff2) format('truetype');
 }
 
+
+@font-face {
+  font-family: 'Ephesis';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/8358e91a454310.woff2) format('truetype');
+}
+@font-face{font-family:'ShowcaseSans';src:url(fonts/66dc24660734edbc.woff2)}
+#guestTools{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:70;width:min(396px,calc(100% - 24px));color:#795052;font-family:Quicksand,sans-serif;visibility:hidden}body.invite-open #guestTools{visibility:visible}body.adm-on #guestTools{display:none}#guestBar{display:flex;align-items:center;gap:8px}#guestBar button,#guestMenuButton,#collapseGuest{border:0;background:#ffffffe0;color:#795052;box-shadow:0 2px 10px #26394f10}#wishShortcut{flex:1;display:flex;align-items:center;justify-content:space-between;border-radius:99px;text-align:left;padding:13px 16px;font-size:13px;color:#909090!important}#wishShortcut span{color:#9b6a70}#heartButton{padding:12px 14px;border-radius:99px;font-size:18px;color:#85343f!important}#heartCount{font-size:12px;margin-left:3px}#guestMenuButton,#collapseGuest{position:absolute;bottom:64px;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}#guestMenuButton{left:0}#collapseGuest{right:0;width:32px;height:32px;font-size:20px;background:#ffffffe0}#guestMenu{position:absolute;bottom:118px;left:0;border-radius:16px;padding:12px;background:#fffffff0;box-shadow:0 5px 30px #17395130;min-width:180px}#guestMenu a{display:block;padding:8px 14px;text-decoration:none;font-size:13px;color:#795052}#guestTools.collapsed #guestBar,#guestTools.collapsed #collapseGuest{display:none}#guestTools.collapsed #guestMenuButton{bottom:4px}.flying-heart{position:fixed;bottom:50px;right:max(24px,calc((100vw - 396px)/2 + 14px));font-size:24px;color:#9b6a70;z-index:90;pointer-events:none;animation:heart-fly 2.5s ease-out forwards}@keyframes heart-fly{to{transform:translate(-20px,-220px) rotate(-15deg);opacity:0}}#topButton{display:none}
+body{background:#fff}.sm-canvas{overflow:hidden}.sm-section{background:#fff}.sm-w{display:inline}.sm-u{display:inline-block;white-space:pre}
+#gate{display:block;background:#eae6dc url(images/01ea72aebcb7b80f.webp) center/cover;overflow:hidden}
+#gate>#openInvite{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(420px,100%);height:100%;padding:0;border:0;background:transparent;display:block;overflow:hidden}
+#openingVideo{width:100%;height:100%;object-fit:cover;display:block;background:transparent}
+#openingHint{position:absolute;top:82%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font:600 11px/1.3 Quicksand,sans-serif;letter-spacing:3px;color:#fff4ef;padding:7px 24px;border-radius:999px;border:1px solid #e0b4a8;background:#140c0852;backdrop-filter:blur(8px);text-shadow:0 1px 2px #0005;transition:opacity .3s}
+#gate.playing #openingHint{opacity:0}#skipIntro{position:absolute;right:12px;top:12px;padding:7px 13px;border:0;border-radius:30px;background:#0007;color:white;font:500 12px/1.2 Quicksand,sans-serif}
+#gate.opened{transition:opacity .7s,visibility .7s}#musicToggle{width:28px;height:28px;font-size:22px;right:max(18px,calc((100vw - 420px)/2 + 18px))}#topButton{width:32px;height:32px;font-size:18px;opacity:.85}
+.calendar{font-family:'ShowcaseSans',Quicksand,sans-serif;padding:0;color:#3d5168}.calendar h3{font-size:20px;font-weight:400;opacity:.75;margin-bottom:10px}.calendar-grid{gap:3px 0}.calendar-grid>*{height:38px;font-size:20px;font-weight:400}.calendar-grid b{font-size:17px;font-weight:600;opacity:.6}.wedding-day{background:transparent;outline:0;border-radius:0;color:#001e40;font-weight:700!important;position:relative}.wedding-day:before{content:'♡';position:absolute;font-size:46px;color:#67849b;opacity:.6;top:-7px;left:50%;transform:translateX(-50%)}
+#countdown{display:block;padding:0}.sm-gallery-carousel{scroll-behavior:smooth;touch-action:pan-x pan-y}.sm-gallery-carousel img{height:430px;object-fit:cover;object-position:center;cursor:zoom-in}
+#rsvpForm{gap:10px;font-family:'Cormorant Garamond',serif;font-size:16px;color:#001e40}#rsvpForm label{gap:4px}#rsvpForm :is(input:not([type=radio]),select,textarea){font-size:16px;padding:7px 10px;min-height:34px;border:1px solid #001e40;background:white;color:#001e40}#rsvpForm textarea{height:48px;min-height:48px;resize:none}#rsvpForm fieldset{border:0;padding:0;margin:0;display:grid;gap:4px}#rsvpForm legend{padding:0;margin:0 0 6px;font-weight:600}#rsvpForm fieldset label{display:flex;align-items:center;gap:6px;font-size:15px}#rsvpForm input[type=radio]{appearance:auto;width:13px;height:13px;padding:0;margin:0;accent-color:#001e40}#rsvpForm button{font-size:14px;padding:10px;background:#001e40;color:#fff}#rsvpStatus{font-size:14px}
 .admin-root { display: none; position: fixed; inset: 0px; z-index: 10001; overflow-y: auto; background: rgb(250, 244, 240); color: rgb(42, 34, 25); font-family: Archivo, system-ui, sans-serif; cursor: auto; }
 .admin-root.on { display: block; }
 body.adm-on #langSw, body.adm-on #bgmPlayer { display: none !important; }
@@ -293,12 +1353,14 @@ body.adm-on::before { display: none; }
 .ck-add{display:flex;gap:8px;padding:10px 16px 14px;border-top:1px solid #f1e7e3}
 .ck-add input{flex:1;font-size:15px;padding:9px 12px;border:1px solid #eadfda;border-radius:10px;outline:none;font-family:inherit;min-width:0}
 @media(max-width:400px){.qk-tab{font-size:13px;gap:5px}.qk-tab svg{width:15px;height:15px}}
-</style></head><body><div id="gate"><div class="gate-card"><img src="images/1bf415c998e70c2c.webp" alt="Nền thiệp xanh pastel"><div class="gate-copy"><p>THE WEDDING OF</p><h1>Thu Thuỷ &amp; Thanh Vũ</h1><p>20 · 12 · 2026</p><p data-guest>Kính gửi quý gia đình</p><button id="openInvite">CHẠM ĐỂ MỞ THIỆP</button></div></div></div><div id="invitation"><div id="scaledCard"><div class="sm-canvas" style="background:#fdf9f4;color:#5a4a44;font-family:'Quicksand', sans-serif"><div class="sm-section" style="height:768px;background:#ffffff;--sm-sh:768px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:0;width:100%;height:768px;z-index:18"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/1bf415c998e70c2c.webp" style="position:absolute;width:107.4856%;height:107.6923%;left:0%;top:-7.6923%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:3%;top:360px;width:94%;z-index:25;white-space:nowrap"><div class="sm-loop"><div class="sm-txt" style="font-size:32px;font-weight:600;color:#001e40;text-align:center;line-height:1.5;font-family:'Cormorant Garamond', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:9;font-size:28px">THU THUỶ  &amp;  THANH VŨ</div></div></div><div class="sm-el" style="left:42.7%;top:636px;width:14.6%;z-index:22"><img alt="" src="images/317eadf15a1d3bf4.webp" style="width:100%;height:auto;border-radius:0;filter:saturate(0.9) hue-rotate(14deg) brightness(1.03);display:block"/></div><div class="sm-el" style="left:30%;top:519px;width:40%;rotate:0.85deg;z-index:23"><div class="sm-loop"><img alt="" src="images/6fba45bd328067b4.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:36%;top:565px;width:9.7%;z-index:24"><div class="sm-txt" style="font-size:20px;font-weight:300;color:#001e40;text-align:center;line-height:1.5;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:2">20</div></div><div class="sm-el" style="left:45.9%;top:565px;width:8.2%;z-index:26"><div class="sm-txt" style="font-size:20px;font-weight:300;color:#3d5168;text-align:center;line-height:1.5;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:2">12</div></div><div class="sm-el" style="left:54%;top:565px;width:15.1%;z-index:25"><div class="sm-txt" style="font-size:20px;font-weight:300;color:#001e40;text-align:center;line-height:1.5;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:4">2026</div></div><div class="sm-el" style="left:51%;top:565px;width:5.9%;z-index:27"><div class="sm-txt" style="font-size:20px;font-weight:700;color:#001e40;text-align:center;line-height:1.5;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:1">.</div></div><div class="sm-el" style="left:43%;top:565px;width:5.9%;z-index:28"><div class="sm-txt" style="font-size:20px;font-weight:700;color:#001e40;text-align:center;line-height:1.5;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:1">.</div></div></div></div><div class="sm-section" style="height:1069px;background:#ffffff;--sm-sh:1069px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:-3px;width:100%;height:987px;z-index:1"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/1bf415c998e70c2c.webp" style="position:absolute;width:148.5411%;height:146.3415%;left:-48.5411%;top:0%;max-width:none;max-height:none;object-fit:cover;transform:rotate(180deg);transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:7.8%;top:147px;width:84.4%;z-index:2"><div class="sm-txt" style="font-size:22px;font-weight:600;color:#001e40;text-align:center;line-height:1.5;font-family:'Cormorant Garamond', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:16">TRÂN TRỌNG KÍNH MỜI </div></div><div class="sm-el" style="left:7.8%;top:241px;width:84.4%;z-index:3"><div class="sm-txt" style="font-size:20px;font-weight:600;color:#001e40;text-align:center;line-height:1.5;font-family:'Cormorant Garamond', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:33;font-size:20px">tới dự lễ vu quy của gia đình chúng tôi</div></div><div class="sm-el" style="left:0%;top:824px;width:100%;height:160px;z-index:4"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/b1b64069b90218ba.webp" style="position:absolute;width:100%;height:604.1128%;left:0%;top:0%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:4%;top:303px;width:92%;z-index:6;white-space:nowrap"><div class="sm-txt" style="font-size:90px;font-weight:500;font-style:italic;color:#001e40;text-align:center;line-height:1.4;letter-spacing:2.5px;font-family:'Great Vibes', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:5;font-size:38px;white-space:nowrap">Thu Thuỷ &amp; Thanh Vũ</div></div><div class="sm-el" style="left:13.2%;top:671px;width:73.7%;z-index:7"><div class="sm-txt" style="font-size:32px;font-weight:500;color:#001e40;text-align:center;line-height:1.5;letter-spacing:-2px;font-family:'Cormorant Garamond', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:14;font-size:21px">TIỆC MỪNG TẠI TƯ GIA NHÀ GÁI</div></div><div class="sm-el" style="left:12.2%;top:726px;width:77.8%;z-index:9"><div class="sm-loop"><a href="https://www.google.com/maps/search/?api=1&amp;query=T%E1%BB%95+9E+9E1+KP+H%C6%B0%C6%A1ng+Ph%C6%B0%E1%BB%9Bc+Ph%C6%B0%E1%BB%9Bc+T%C3%A2n+%C4%90%E1%BB%93ng+Nai" rel="noopener noreferrer" target="_blank"><div class="sm-txt" style="font-size:18px;font-weight:500;color:#001e40;text-align:center;line-height:1.5;letter-spacing:-1px;font-family:'Quicksand', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:49;font-size:18px">Tổ 9E, 9E1 KP. Hương Phước, Phước Tân, TP. Đồng Nai
-(Bấm để xem bản đồ)</div></a></div></div><div class="sm-el" style="left:16.6%;top:444px;width:68.9%;z-index:8"><div class="sm-txt" style="font-size:20px;font-weight:700;color:#001e40;text-align:center;line-height:1.5;letter-spacing:-1px;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:16">ĐƯỢC TỔ CHỨC VÀO LÚC</div></div><div class="sm-el" style="left:10.5%;top:595px;width:79.1%;z-index:11"><div class="sm-txt" style="font-size:20px;font-weight:700;color:#001e40;text-align:center;line-height:1.5;letter-spacing:-1px;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:31;font-size:17px">(Tức ngày 12 tháng 11 năm Bính Ngọ)
-Đón khách lúc 10:30 · Lễ vu quy lúc 09:00</div></div><div class="sm-el" style="left:15.5%;top:477px;width:68.9%;z-index:10"><div class="sm-txt" style="font-size:20px;font-weight:700;color:#001e40;text-align:center;line-height:1.5;letter-spacing:-1px;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:10;font-size:24px">11:00 · CHỦ NHẬT</div></div><div class="sm-el" style="left:13.2%;top:36px;width:34.4%;z-index:12"><div class="sm-txt" style="font-size:18px;font-weight:700;color:#001e40;text-align:right;line-height:1.5;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:7">NHÀ GÁI</div></div><div class="sm-el" style="left:52.9%;top:36px;width:34.4%;z-index:14"><div class="sm-txt" style="font-size:18px;font-weight:700;color:#001e40;text-align:left;line-height:1.5;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:6">NHÀ TRAI</div></div><div class="sm-el" style="left:3.4%;top:65px;width:44.2%;z-index:15"><div class="sm-txt" style="font-size:16px;font-weight:500;color:#001e40;text-align:right;line-height:1.5;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:20;font-size:17px">Ông Nguyễn Văn Tấn</div></div><div class="sm-el" style="left:51%;top:65px;width:47%;z-index:16"><div class="sm-txt" style="font-size:16px;font-weight:500;color:#001e40;text-align:left;line-height:1.5;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:15;font-size:16px">Bà Trần Ngọc Thanh Vân</div></div><div class="sm-el" style="left:6.3%;top:91px;width:41.3%;z-index:17"><div class="sm-txt" style="font-size:16px;font-weight:500;color:#001e40;text-align:right;line-height:1.5;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:17;font-size:17px">Bà Đậu Thị Hoà</div></div><div class="sm-el" style="left:52.9%;top:91px;width:34.4%;z-index:18"><div class="sm-txt" style="font-size:16px;font-weight:500;color:#001e40;text-align:left;line-height:1.5;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:13;font-size:16px">(goá phụ)</div></div><div class="sm-el" style="left:7.6%;top:222px;width:84.8%;height:16px;z-index:19"><svg aria-hidden="true" style="display:block;width:100%;height:100%;overflow:visible" viewbox="0 0 356.16 16"><line stroke="#001e40" stroke-linecap="butt" stroke-width="2" x1="0" x2="356.15999999999997" y1="8" y2="8"></line></svg></div><div class="sm-el" style="left:77.7%;top:855px;width:18.1%;z-index:20"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:10.1%;top:921px;width:10.5%;z-index:21"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" data-guest="true" style="left:4.6%;top:179px;width:90.8%;z-index:22;font-size:25px">Kính gửi quý gia đình</div><div class="sm-el" style="left:16.4%;top:546px;width:22.2%;z-index:25">THÁNG 12</div><div class="sm-el" style="left:61.9%;top:544px;width:22.2%;z-index:26"><div style="font-size:21px;font-weight:700;color:#001e40;text-align:center;line-height:1.3;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%">2026</div></div><div class="sm-el" style="left:40.4%;top:512px;width:22.2%;z-index:28">20</div><div class="sm-el" style="left:16.8%;top:534px;width:21.9%;height:2px;z-index:23"><div style="width:100%;height:2px;background:#001e40"></div></div><div class="sm-el" style="left:16.9%;top:578px;width:21.8%;height:2px;z-index:24;box-shadow:0px 4px 12px 0px rgba(60, 30, 30, 0.21)"><div style="width:100%;height:2px;background:#001e40"></div></div><div class="sm-el" style="left:61.5%;top:577px;width:23.4%;height:2px;z-index:27;box-shadow:0px 4px 12px 0px rgba(60, 30, 30, 0.2)"><div style="width:100%;height:2px;background:#001e40"></div></div><div class="sm-el" style="left:61.5%;top:536px;width:23.4%;height:2px;z-index:29"><div style="width:100%;height:2px;background:#001e40"></div></div></div><div class="sm-el" data-sm-spill="" style="left:11.6%;top:783px;width:54%;rotate:5deg;z-index:1013"><div class="sm-loop"><img alt="" src="images/744c3b1abfa758fc.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div></div><div class="sm-section" style="height:871px;background:#ffffff;--sm-sh:871px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:0;width:100%;height:558px;z-index:1"><div style="width:100%;height:100%;overflow:hidden"><img alt="Thu Thuỷ &amp; Thanh Vũ" src="images/c839690-anh-cuoi-bac-them.webp" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"/></div></div><div class="sm-el" style="left:-1%;top:454px;width:101.4%;height:366px;z-index:2"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/de0fe33130bf76fb.webp" style="position:absolute;width:103.5383%;height:101.9417%;left:-1.7691%;top:0%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:64.2%;top:568px;width:11.9%;z-index:3"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:5%;top:597px;width:90%;z-index:4"><div aria-live="off" id="countdown"></div></div><div class="sm-el" style="left:12.4%;top:531px;width:74.6%;rotate:-6deg;z-index:5"><div class="sm-txt" style="font-size:50px;font-weight:400;color:#001e40;text-align:center;line-height:1.3;font-family:'Great Vibes', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:9">Countdown</div></div><div class="sm-el" style="left:30.8%;top:677px;width:90.7%;rotate:-6deg;z-index:6"><div class="sm-txt" style="font-size:27px;font-weight:400;color:#001e40;text-align:center;line-height:1.3;font-family:'Great Vibes', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:11">To Our Big Day</div></div><div class="sm-el" style="left:-2.9%;top:510px;width:22.9%;rotate:-180deg;z-index:7"><div class="sm-loop"><img alt="" src="images/4558d1db377bf17f.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:82.6%;top:515px;width:17.4%;z-index:8"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:86.7%;top:618px;width:9.2%;z-index:9"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:-1.5%;top:-43px;width:102.9%;height:86px;z-index:10"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/e5297b26ccc65fbf.webp" style="position:absolute;width:100%;height:232.4006%;left:0%;top:-132.4006%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:50.4%;top:0;width:14.1%;z-index:11"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:-9.3%;top:787px;width:118%;height:33px;z-index:12"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/d6c36247b2596c82.webp" style="position:absolute;width:100%;height:498.8075%;left:0%;top:-157.7057%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div></div><div class="sm-el" data-sm-spill="" style="left:22.9%;top:691px;width:48.9%;height:137px;rotate:12deg;z-index:1013"><div class="sm-loop"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/744c3b1abfa758fc.webp" style="position:absolute;width:100%;height:105.5276%;left:0%;top:0%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div></div></div><div class="sm-section" style="height:661px;background:#ffffff;--sm-sh:661px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:0;width:100%;height:661px;z-index:1"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/db8fa2eb4bc6b8d1.webp" style="position:absolute;width:110.3068%;height:116.0221%;left:-4.5012%;top:-7.4586%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:0%;top:138px;width:100%;z-index:2"><div class="calendar"><h3>Tháng 12 / 2026</h3><div class="calendar-grid"><b>CN</b><b>T2</b><b>T3</b><b>T4</b><b>T5</b><b>T6</b><b>T7</b><span class=""></span><span class=""></span><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="">6</span><span class="">7</span><span class="">8</span><span class="">9</span><span class="">10</span><span class="">11</span><span class="">12</span><span class="">13</span><span class="">14</span><span class="">15</span><span class="">16</span><span class="">17</span><span class="">18</span><span class="">19</span><span class="wedding-day">20</span><span class="">21</span><span class="">22</span><span class="">23</span><span class="">24</span><span class="">25</span><span class="">26</span><span class="">27</span><span class="">28</span><span class="">29</span><span class="">30</span><span class="">31</span><span class=""></span><span class=""></span></div></div></div><div class="sm-el" style="left:8.8%;top:46px;width:82.4%;z-index:3"><div class="sm-txt" style="font-size:61px;font-weight:500;font-style:italic;color:#001e40;text-align:center;line-height:1.2;font-family:'Monsieur La Doulaise', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:11">Save The Date</div></div><div class="sm-el" style="left:37.9%;top:434px;width:28%;rotate:10deg;z-index:4"><div class="sm-loop"><img alt="" src="images/63340cd9e4193f9e.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:-12.4%;top:-24px;width:118%;height:70px;z-index:5"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/d6c36247b2596c82.webp" style="position:absolute;width:100%;height:226.6875%;left:0%;top:-71.6707%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div></div></div><div class="sm-section" style="height:738px;background:#ffffff;--sm-sh:738px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:-7px;width:100%;height:742px;z-index:1"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/1bf415c998e70c2c.webp" style="position:absolute;width:208.1784%;height:170.7317%;left:-108.1784%;top:0%;max-width:none;max-height:none;object-fit:cover;transform:rotate(180deg);transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:0%;top:632px;width:100%;height:106px;z-index:2"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/de0fe33130bf76fb.webp" style="position:absolute;width:103.1131%;height:341.4634%;left:-1.7619%;top:0%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:16.2%;top:104px;width:67.6%;rotate:-6deg;z-index:3"><div class="sm-txt" style="font-size:60px;font-weight:500;font-style:italic;color:#001e40;text-align:center;line-height:1.2;font-family:'Monsieur La Doulaise', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:9">Love Story</div></div><div class="sm-el" style="left:40.1%;top:25px;width:19.8%;z-index:4"><div class="sm-loop"><img alt="" src="images/209b6b664752cb3e.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:11.8%;top:211px;width:82.6%;z-index:5"><div class="sm-txt" style="font-size:18px;font-weight:700;color:#001e40;text-align:left;line-height:2;letter-spacing:0.5px;font-family:'Dancing Script', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:0px 8px 18px rgba(60, 30, 30, 0.28);--n:165;font-size:22px">Gia đình trân trọng kính mời quý khách đến chung vui trong lễ vu quy của Thu Thuỷ và Thanh Vũ.</div></div><div class="sm-el" style="left:11.8%;top:407px;width:82.6%;z-index:6"><div class="sm-txt" style="font-size:18px;font-weight:700;color:#001e40;text-align:left;line-height:2;letter-spacing:0.5px;font-family:'Dancing Script', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:34;font-size:22px">Sự hiện diện của quý khách là niềm vinh hạnh cho hai gia đình.</div></div><div class="sm-el" style="left:5%;top:566px;width:90%;z-index:7;white-space:nowrap">Thu Thuỷ &amp; Thanh Vũ</div><div class="sm-el" style="left:42.4%;top:644px;width:15.2%;z-index:8"><img alt="" src="images/c57ef1fff9b522b2.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div><div class="sm-el" style="left:21.5%;top:541px;width:57%;z-index:9"><div class="sm-txt" style="font-size:24px;font-weight:300;font-style:italic;color:#001e40;text-align:center;line-height:1.5;font-family:'Dancing Script', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:15">With all our love.</div></div><div class="sm-el" style="left:-7%;top:690px;width:114.1%;height:48px;z-index:10"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/b1b64069b90218ba.webp" style="position:absolute;width:100%;height:1354.8387%;left:0%;top:-19.3548%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div></div></div><div class="sm-section" style="height:538px;background:#ffffff;--sm-sh:538px"><div class="sm-clip"><div class="sm-el" style="left:-7%;top:0;width:114.1%;height:537px;z-index:1"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/b1b64069b90218ba.webp" style="position:absolute;width:100%;height:121.3873%;left:0%;top:-11.8497%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:-7.3%;top:10px;width:96%;z-index:2"><div class="sm-txt" style="font-size:102px;font-weight:500;font-style:italic;color:#001e40;text-align:center;line-height:1.2;font-family:'MTD SpringVibes Floral Light', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:8">Timeline</div></div><div class="sm-el" style="left:0%;top:431px;width:100%;height:107px;z-index:3"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/de0fe33130bf76fb.webp" style="position:absolute;width:103.1131%;height:341.4634%;left:-1.7619%;top:0%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:16.9%;top:198px;width:30%;z-index:4;font-size:19px">09:00
-LỄ VU QUY</div><div class="sm-el" style="left:13.2%;top:340px;width:33.7%;z-index:5;font-size:19px">11:00
-KHAI TIỆC</div><div class="sm-el" style="left:52.6%;top:272px;width:38.4%;z-index:6;font-size:19px">10:30
-ĐÓN KHÁCH</div><div class="sm-el" style="left:22.4%;top:275px;width:55.3%;height:16px;rotate:90deg;z-index:7"><svg aria-hidden="true" style="display:block;width:100%;height:100%;overflow:visible" viewbox="0 0 232.26 16"><line stroke="#3d5e83" stroke-linecap="butt" stroke-width="2" x1="0" x2="232.25999999999996" y1="8" y2="8"></line></svg></div><div class="sm-el" style="left:48.4%;top:203px;width:3.2%;height:13px;z-index:8"><div style="position:relative;width:100%;height:100%"><div style="width:100%;height:100%;min-height:13px;background-color:#3d5e83;border-radius:50%;box-shadow:inset 0px 4px 16px 0px rgba(60, 30, 30, 0.3)"></div></div></div><div class="sm-el" style="left:48.4%;top:275px;width:3.2%;height:13px;z-index:9"><div style="position:relative;width:100%;height:100%"><div style="width:100%;height:100%;min-height:13px;background-color:#3d5e83;border-radius:50%"></div></div></div><div class="sm-el" style="left:48.4%;top:343px;width:3.2%;height:13px;z-index:10"><div style="position:relative;width:100%;height:100%"><div style="width:100%;height:100%;min-height:13px;background-color:#3d5e83;border-radius:50%"></div></div></div><div class="sm-el" style="left:44.3%;top:459px;width:11.4%;z-index:11"><img alt="" src="images/317eadf15a1d3bf4.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div><div class="sm-el" style="left:5.2%;top:174px;width:13.2%;rotate:10deg;z-index:12"><img alt="" src="images/415b1beea8542e27.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div><div class="sm-el" style="left:87.5%;top:260px;width:11.7%;rotate:-10deg;z-index:13"><img alt="" src="images/77d114e608db609c.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div><div class="sm-el" style="left:6.2%;top:327px;width:10.7%;rotate:8deg;z-index:14"><img alt="" src="images/afc57da2c0cdb9fa.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div></div><div class="sm-section" style="height:750px;background:#ffffff;--sm-sh:750px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:-27px;width:100%;height:748px;z-index:0"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/b1b64069b90218ba.webp" style="position:absolute;width:100%;height:121.3873%;left:0%;top:-11.8497%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:43.4%;top:522px;width:42%;z-index:1"><div style="font-size:44px;font-weight:400;font-style:italic;color:#10243a;text-align:center;line-height:1.15;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%">Album</div></div><div class="sm-el" style="left:4%;top:90px;width:92%;z-index:6"><div aria-label="Album ảnh cưới, dùng mũi tên để lật trang" class="book" tabindex="0"><div class="book-pages"><img alt="Ảnh cưới trang trái" id="pageLeft"/><img alt="Ảnh cưới trang phải" id="pageRight"/></div><div class="book-nav"><button aria-label="Trang trước" id="bookPrev">‹</button><span id="bookCount"></span><button aria-label="Trang tiếp theo" id="bookNext">›</button></div><p>Chạm ảnh để xem lớn · Vuốt để lật trang</p></div></div><div class="sm-el" style="left:33.7%;top:564px;width:27.6%;rotate:-67deg;z-index:4"><img alt="" src="images/51cbe2646ee5740f.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div><div class="sm-el" style="left:85.4%;top:601px;width:12.4%;z-index:5"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:61.7%;top:485px;width:12%;z-index:6"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:7.7%;top:556px;width:12%;z-index:7"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:0%;top:-27px;width:100%;height:110px;rotate:180deg;z-index:8"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/de0fe33130bf76fb.webp" style="position:absolute;width:103.1131%;height:341.4634%;left:-1.7619%;top:0%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:82.5%;top:10px;width:12.4%;z-index:9"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:5%;top:495px;width:41.7%;z-index:10"><div style="font-size:106px;font-weight:400;color:#10243a;text-align:center;line-height:1.15;font-family:'MTD SpringVibes Floral Light', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%">The</div></div></div></div><div class="sm-section" style="height:700px;background:#ffffff;--sm-sh:700px"><div class="sm-clip"><div class="sm-el" style="left:-7%;top:-50px;width:114.1%;height:627px;z-index:1"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/b1b64069b90218ba.webp" style="position:absolute;width:100%;height:121.3873%;left:0%;top:-5.7803%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el sm-widget" style="left:9%;top:155px;width:82%;z-index:8"><form id="rsvpForm"><label>Họ và tên<input autocomplete="name" maxlength="80" name="guestName" placeholder="Tên của bạn" required=""/></label><label>Bạn sẽ tham dự chứ?<select name="attend"><option value="yes">Gia đình sẽ đến dự</option><option value="no">Xin phép vắng mặt</option></select></label><label>Số người đến dự<input max="30" min="1" name="numGuest" required="" type="number" value="1"/></label><label>Lời chúc<textarea maxlength="600" name="wish" placeholder="Gửi đôi lời đến chúng mình…" rows="2"></textarea></label><button type="submit">GỬI PHẢN HỒI</button><p id="rsvpStatus" role="status"></p></form></div><div class="sm-el" style="left:9.3%;top:95px;width:81.5%;z-index:3"><div style="font-size:14px;font-weight:700;color:#6b6b6b;text-align:center;line-height:1.15;font-family:'Cormorant Garamond', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%">Sự hiện diện của bạn là niềm vui của Cô Dâu và Chú Rể</div></div><div class="sm-el" style="left:8.6%;top:40px;width:82.8%;z-index:4"><div class="sm-txt" style="font-size:46px;font-weight:500;font-style:italic;color:#001e40;text-align:center;line-height:1.2;font-family:'Great Vibes', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:13">Xác Nhận Tham Dự</div></div><div class="sm-el" style="left:-10.9%;top:-12px;width:114.1%;height:43px;z-index:5"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/b1b64069b90218ba.webp" style="position:absolute;width:100%;height:1500%;left:0%;top:-1385.7143%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div></div></div><div class="sm-section" style="height:518px;background-image:url(images/cd103e59418c84ce.webp);background-size:cover;background-position:center;--sm-sh:518px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:309px;width:95%;z-index:1"><div style="font-size:108px;font-weight:500;color:#10243a;text-align:center;line-height:1.2;font-family:'MTD SpringVibes Floral Light', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%">Thank you!</div></div><div class="sm-el" style="width:100%;height:100%;overflow:hidden"><img alt="Thu Thuỷ &amp; Thanh Vũ" src="images/a587d61-anh-cuoi-can-canh.webp" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"/></div><div class="sm-el" style="left:-9.4%;top:241px;width:118.8%;height:68px;z-index:5"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/d6c36247b2596c82.webp" style="position:absolute;width:100%;height:232.3547%;left:0%;top:-67.2125%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:44.3%;top:439px;width:11.4%;z-index:8"><img alt="" src="images/317eadf15a1d3bf4.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" data-sm-spill="" style="left:-9%;top:-21px;width:118%;height:70px;z-index:1007"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/d6c36247b2596c82.webp" style="position:absolute;width:100%;height:226.6875%;left:0%;top:-71.6707%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div></div></div></div></div><audio id="music" loop preload="none" src="music.mp3"></audio><button id="musicToggle" aria-label="Bật nhạc nền">♫</button><button id="topButton" aria-label="Về đầu thiệp">↑</button><dialog id="photoDialog"><button id="closePhoto" aria-label="Đóng ảnh">×</button><img id="largePhoto" alt="Ảnh cưới Thu Thuỷ &amp; Thanh Vũ"></dialog><div class="admin-root" id="adminRoot">
+</style></head><body><div id="gate"><button aria-label="Mở thiệp" id="openInvite"><video id="openingVideo" muted="" playsinline="" poster="images/dfbc8bba60cf233d.webp" preload="auto" src="intro.mp4"></video><span id="openingHint">CHẠM ĐỂ MỞ THIỆP</span></button><button id="skipIntro">Bỏ qua</button></div><div id="invitation"><div id="scaledCard"><div class="sm-canvas" style="background:#fdf9f4;color:#5a4a44;font-family:'Quicksand', sans-serif"><div class="sm-section" id="cover" style="height:768px;background:#ffffff;--sm-sh:768px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:0;width:100%;height:768px;z-index:18"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/1bf415c998e70c2c.webp" style="position:absolute;width:107.4856%;height:107.6923%;left:0%;top:-7.6923%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:12.2%;top:319px;width:75.6%;z-index:19;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div class="sm-loop"><div aria-label="THU THUỶ" class="sm-txt" style="font-size:32px;font-weight:600;color:#001e40;text-align:center;line-height:1.5;font-family:'Cormorant Garamond', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:7"><span class="sm-w"><span class="sm-u" style="--i:0">T</span><span class="sm-u" style="--i:1">H</span><span class="sm-u" style="--i:2">U</span></span> <span class="sm-w"><span class="sm-u" style="--i:3">T</span><span class="sm-u" style="--i:4">H</span><span class="sm-u" style="--i:5">U</span><span class="sm-u" style="--i:6">Ỷ</span></span></div></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:12.2%;top:459px;width:75.6%;z-index:20;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div class="sm-loop"><div aria-label="THANH VŨ" class="sm-txt" style="font-size:32px;font-weight:700;color:#001e40;text-align:center;line-height:1.2;letter-spacing:1px;font-family:'Cormorant Garamond', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:7"><span class="sm-w"><span class="sm-u" style="--i:0">T</span><span class="sm-u" style="--i:1">H</span><span class="sm-u" style="--i:2">A</span><span class="sm-u" style="--i:3">N</span><span class="sm-u" style="--i:4">H</span></span> <span class="sm-w"><span class="sm-u" style="--i:5">V</span><span class="sm-u" style="--i:6">Ũ</span></span></div></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:39.5%;top:360px;width:21%;z-index:21;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div aria-label="&amp;" class="sm-txt" style="font-size:64px;font-weight:400;font-style:italic;color:#001e40;text-align:center;line-height:1.5;font-family:'MTD SpringVibes Floral Light', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:1"><span class="sm-w"><span class="sm-u" style="--i:0">&amp;</span></span></div></div><div class="sm-el" style="left:42.7%;top:636px;width:14.6%;z-index:22"><img alt="" src="images/317eadf15a1d3bf4.webp" style="width:100%;height:auto;border-radius:0;filter:saturate(0.9) hue-rotate(14deg) brightness(1.03);display:block"/></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-fade" style="left:30%;top:519px;width:40%;rotate:0.85deg;z-index:23;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-loop"><img alt="" src="images/6fba45bd328067b4.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:36%;top:565px;width:9.7%;z-index:24;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div aria-label="20" class="sm-txt" style="font-size:20px;font-weight:300;color:#001e40;text-align:center;line-height:1.5;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:2"><span class="sm-w"><span class="sm-u" style="--i:0">2</span><span class="sm-u" style="--i:1">0</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:45.9%;top:565px;width:8.2%;z-index:26;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div aria-label="12" class="sm-txt" style="font-size:20px;font-weight:300;color:#3d5168;text-align:center;line-height:1.5;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:2"><span class="sm-w"><span class="sm-u" style="--i:0">1</span><span class="sm-u" style="--i:1">2</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:54%;top:565px;width:15.1%;z-index:25;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div aria-label="2026" class="sm-txt" style="font-size:20px;font-weight:300;color:#001e40;text-align:center;line-height:1.5;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:4"><span class="sm-w"><span class="sm-u" style="--i:0">2</span><span class="sm-u" style="--i:1">0</span><span class="sm-u" style="--i:2">2</span><span class="sm-u" style="--i:3">6</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:51%;top:565px;width:5.9%;z-index:27;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div aria-label="." class="sm-txt" style="font-size:20px;font-weight:700;color:#001e40;text-align:center;line-height:1.5;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:1"><span class="sm-w"><span class="sm-u" style="--i:0">.</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:43%;top:565px;width:5.9%;z-index:28;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div aria-label="." class="sm-txt" style="font-size:20px;font-weight:700;color:#001e40;text-align:center;line-height:1.5;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:1"><span class="sm-w"><span class="sm-u" style="--i:0">.</span></span></div></div></div></div><div class="sm-section" id="invitation-details" style="height:984px;background:#ffffff;--sm-sh:984px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:-3px;width:100%;height:987px;z-index:1"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/1bf415c998e70c2c.webp" style="position:absolute;width:148.5411%;height:146.3415%;left:-48.5411%;top:0%;max-width:none;max-height:none;object-fit:cover;transform:rotate(180deg);transform-origin:center;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:7.8%;top:147px;width:84.4%;z-index:2;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div aria-label="TRÂN TRỌNG KÍNH MỜI " class="sm-txt" style="font-size:22px;font-weight:600;color:#001e40;text-align:center;line-height:1.5;font-family:'Cormorant Garamond', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:16"><span class="sm-w"><span class="sm-u" style="--i:0">T</span><span class="sm-u" style="--i:1">R</span><span class="sm-u" style="--i:2">Â</span><span class="sm-u" style="--i:3">N</span></span> <span class="sm-w"><span class="sm-u" style="--i:4">T</span><span class="sm-u" style="--i:5">R</span><span class="sm-u" style="--i:6">Ọ</span><span class="sm-u" style="--i:7">N</span><span class="sm-u" style="--i:8">G</span></span> <span class="sm-w"><span class="sm-u" style="--i:9">K</span><span class="sm-u" style="--i:10">Í</span><span class="sm-u" style="--i:11">N</span><span class="sm-u" style="--i:12">H</span></span> <span class="sm-w"><span class="sm-u" style="--i:13">M</span><span class="sm-u" style="--i:14">Ờ</span><span class="sm-u" style="--i:15">I</span></span> </div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:7.8%;top:241px;width:84.4%;z-index:3;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div aria-label="tới dự lễ vu quy của gia đình chúng tôi" class="sm-txt" style="font-size:20px;font-weight:600;color:#001e40;text-align:center;line-height:1.5;font-family:'Cormorant Garamond', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:30;font-size:20px"><span class="sm-w"><span class="sm-u" style="--i:0">t</span><span class="sm-u" style="--i:1">ớ</span><span class="sm-u" style="--i:2">i</span></span> <span class="sm-w"><span class="sm-u" style="--i:3">d</span><span class="sm-u" style="--i:4">ự</span></span> <span class="sm-w"><span class="sm-u" style="--i:5">l</span><span class="sm-u" style="--i:6">ễ</span></span> <span class="sm-w"><span class="sm-u" style="--i:7">v</span><span class="sm-u" style="--i:8">u</span></span> <span class="sm-w"><span class="sm-u" style="--i:9">q</span><span class="sm-u" style="--i:10">u</span><span class="sm-u" style="--i:11">y</span></span> <span class="sm-w"><span class="sm-u" style="--i:12">c</span><span class="sm-u" style="--i:13">ủ</span><span class="sm-u" style="--i:14">a</span></span> <span class="sm-w"><span class="sm-u" style="--i:15">g</span><span class="sm-u" style="--i:16">i</span><span class="sm-u" style="--i:17">a</span></span> <span class="sm-w"><span class="sm-u" style="--i:18">đ</span><span class="sm-u" style="--i:19">ì</span><span class="sm-u" style="--i:20">n</span><span class="sm-u" style="--i:21">h</span></span> <span class="sm-w"><span class="sm-u" style="--i:22">c</span><span class="sm-u" style="--i:23">h</span><span class="sm-u" style="--i:24">ú</span><span class="sm-u" style="--i:25">n</span><span class="sm-u" style="--i:26">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:27">t</span><span class="sm-u" style="--i:28">ô</span><span class="sm-u" style="--i:29">i</span></span></div></div><div class="sm-el" style="left:0%;top:824px;width:100%;height:160px;z-index:4"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/b1b64069b90218ba.webp" style="position:absolute;width:100%;height:604.1128%;left:0%;top:0%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:3%;top:303px;width:53%;rotate:-21deg;z-index:5;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div aria-label="Thu Thuỷ" class="sm-txt" style="font-size:90px;font-weight:500;font-style:italic;color:#001e40;text-align:center;line-height:1.4;letter-spacing:2.5px;font-family:'Great Vibes', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:7;font-size:48px;white-space:nowrap;letter-spacing:0px"><span class="sm-w"><span class="sm-u" style="--i:0">T</span><span class="sm-u" style="--i:1">h</span><span class="sm-u" style="--i:2">u</span></span> <span class="sm-w"><span class="sm-u" style="--i:3">T</span><span class="sm-u" style="--i:4">h</span><span class="sm-u" style="--i:5">u</span><span class="sm-u" style="--i:6">ỷ</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:44%;top:336px;width:53%;rotate:-24deg;z-index:6;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div aria-label="Thanh Vũ" class="sm-txt" style="font-size:90px;font-weight:500;font-style:italic;color:#001e40;text-align:center;line-height:1.5;letter-spacing:-2px;font-family:'Great Vibes', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:7;font-size:48px;white-space:nowrap;letter-spacing:0px"><span class="sm-w"><span class="sm-u" style="--i:0">T</span><span class="sm-u" style="--i:1">h</span><span class="sm-u" style="--i:2">a</span><span class="sm-u" style="--i:3">n</span><span class="sm-u" style="--i:4">h</span></span> <span class="sm-w"><span class="sm-u" style="--i:5">V</span><span class="sm-u" style="--i:6">ũ</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:13.2%;top:671px;width:73.7%;z-index:7;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div aria-label="TIỆC MỪNG TẠI TƯ GIA NHÀ GÁI" class="sm-txt" style="font-size:32px;font-weight:500;color:#001e40;text-align:center;line-height:1.5;letter-spacing:-2px;font-family:'Cormorant Garamond', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:22;font-size:21px"><span class="sm-w"><span class="sm-u" style="--i:0">T</span><span class="sm-u" style="--i:1">I</span><span class="sm-u" style="--i:2">Ệ</span><span class="sm-u" style="--i:3">C</span></span> <span class="sm-w"><span class="sm-u" style="--i:4">M</span><span class="sm-u" style="--i:5">Ừ</span><span class="sm-u" style="--i:6">N</span><span class="sm-u" style="--i:7">G</span></span> <span class="sm-w"><span class="sm-u" style="--i:8">T</span><span class="sm-u" style="--i:9">Ạ</span><span class="sm-u" style="--i:10">I</span></span> <span class="sm-w"><span class="sm-u" style="--i:11">T</span><span class="sm-u" style="--i:12">Ư</span></span> <span class="sm-w"><span class="sm-u" style="--i:13">G</span><span class="sm-u" style="--i:14">I</span><span class="sm-u" style="--i:15">A</span></span> <span class="sm-w"><span class="sm-u" style="--i:16">N</span><span class="sm-u" style="--i:17">H</span><span class="sm-u" style="--i:18">À</span></span> <span class="sm-w"><span class="sm-u" style="--i:19">G</span><span class="sm-u" style="--i:20">Á</span><span class="sm-u" style="--i:21">I</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-typewriter" style="left:12.2%;top:726px;width:77.8%;z-index:9;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div class="sm-loop"><a href="https://www.google.com/maps/search/?api=1&amp;query=T%E1%BB%95+9E+9E1+KP+H%C6%B0%C6%A1ng+Ph%C6%B0%E1%BB%9Bc+Ph%C6%B0%E1%BB%9Bc+T%C3%A2n+%C4%90%E1%BB%93ng+Nai" rel="noopener noreferrer" target="_blank"><div aria-label="Tổ 9E, 9E1 KP. Hương Phước, Phước Tân, TP. Đồng Nai
+(Bấm để xem bản đồ)" class="sm-txt" style="font-size:18px;font-weight:500;color:#001e40;text-align:center;line-height:1.5;letter-spacing:-1px;font-family:'Quicksand', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:56;font-size:18px"><span class="sm-w"><span class="sm-u" style="--i:0">T</span><span class="sm-u" style="--i:1">ổ</span></span> <span class="sm-w"><span class="sm-u" style="--i:2">9</span><span class="sm-u" style="--i:3">E</span><span class="sm-u" style="--i:4">,</span></span> <span class="sm-w"><span class="sm-u" style="--i:5">9</span><span class="sm-u" style="--i:6">E</span><span class="sm-u" style="--i:7">1</span></span> <span class="sm-w"><span class="sm-u" style="--i:8">K</span><span class="sm-u" style="--i:9">P</span><span class="sm-u" style="--i:10">.</span></span> <span class="sm-w"><span class="sm-u" style="--i:11">H</span><span class="sm-u" style="--i:12">ư</span><span class="sm-u" style="--i:13">ơ</span><span class="sm-u" style="--i:14">n</span><span class="sm-u" style="--i:15">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:16">P</span><span class="sm-u" style="--i:17">h</span><span class="sm-u" style="--i:18">ư</span><span class="sm-u" style="--i:19">ớ</span><span class="sm-u" style="--i:20">c</span><span class="sm-u" style="--i:21">,</span></span> <span class="sm-w"><span class="sm-u" style="--i:22">P</span><span class="sm-u" style="--i:23">h</span><span class="sm-u" style="--i:24">ư</span><span class="sm-u" style="--i:25">ớ</span><span class="sm-u" style="--i:26">c</span></span> <span class="sm-w"><span class="sm-u" style="--i:27">T</span><span class="sm-u" style="--i:28">â</span><span class="sm-u" style="--i:29">n</span><span class="sm-u" style="--i:30">,</span></span> <span class="sm-w"><span class="sm-u" style="--i:31">T</span><span class="sm-u" style="--i:32">P</span><span class="sm-u" style="--i:33">.</span></span> <span class="sm-w"><span class="sm-u" style="--i:34">Đ</span><span class="sm-u" style="--i:35">ồ</span><span class="sm-u" style="--i:36">n</span><span class="sm-u" style="--i:37">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:38">N</span><span class="sm-u" style="--i:39">a</span><span class="sm-u" style="--i:40">i</span></span>
+<span class="sm-w"><span class="sm-u" style="--i:41">(</span><span class="sm-u" style="--i:42">B</span><span class="sm-u" style="--i:43">ấ</span><span class="sm-u" style="--i:44">m</span></span> <span class="sm-w"><span class="sm-u" style="--i:45">đ</span><span class="sm-u" style="--i:46">ể</span></span> <span class="sm-w"><span class="sm-u" style="--i:47">x</span><span class="sm-u" style="--i:48">e</span><span class="sm-u" style="--i:49">m</span></span> <span class="sm-w"><span class="sm-u" style="--i:50">b</span><span class="sm-u" style="--i:51">ả</span><span class="sm-u" style="--i:52">n</span></span> <span class="sm-w"><span class="sm-u" style="--i:53">đ</span><span class="sm-u" style="--i:54">ồ</span><span class="sm-u" style="--i:55">)</span></span></div></a></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:16.6%;top:444px;width:68.9%;z-index:8;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div aria-label="ĐƯỢC TỔ CHỨC VÀO LÚC" class="sm-txt" style="font-size:20px;font-weight:700;color:#001e40;text-align:center;line-height:1.5;letter-spacing:-1px;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:16"><span class="sm-w"><span class="sm-u" style="--i:0">Đ</span><span class="sm-u" style="--i:1">Ư</span><span class="sm-u" style="--i:2">Ợ</span><span class="sm-u" style="--i:3">C</span></span> <span class="sm-w"><span class="sm-u" style="--i:4">T</span><span class="sm-u" style="--i:5">Ổ</span></span> <span class="sm-w"><span class="sm-u" style="--i:6">C</span><span class="sm-u" style="--i:7">H</span><span class="sm-u" style="--i:8">Ứ</span><span class="sm-u" style="--i:9">C</span></span> <span class="sm-w"><span class="sm-u" style="--i:10">V</span><span class="sm-u" style="--i:11">À</span><span class="sm-u" style="--i:12">O</span></span> <span class="sm-w"><span class="sm-u" style="--i:13">L</span><span class="sm-u" style="--i:14">Ú</span><span class="sm-u" style="--i:15">C</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:10.5%;top:595px;width:79.1%;z-index:11;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div aria-label="(Tức ngày 12 tháng 11 năm Bính Ngọ)
+Đón khách lúc 10:30 · Lễ vu quy lúc 09:00" class="sm-txt" style="font-size:20px;font-weight:700;color:#001e40;text-align:center;line-height:1.5;letter-spacing:-1px;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:60;font-size:17px"><span class="sm-w"><span class="sm-u" style="--i:0">(</span><span class="sm-u" style="--i:1">T</span><span class="sm-u" style="--i:2">ứ</span><span class="sm-u" style="--i:3">c</span></span> <span class="sm-w"><span class="sm-u" style="--i:4">n</span><span class="sm-u" style="--i:5">g</span><span class="sm-u" style="--i:6">à</span><span class="sm-u" style="--i:7">y</span></span> <span class="sm-w"><span class="sm-u" style="--i:8">1</span><span class="sm-u" style="--i:9">2</span></span> <span class="sm-w"><span class="sm-u" style="--i:10">t</span><span class="sm-u" style="--i:11">h</span><span class="sm-u" style="--i:12">á</span><span class="sm-u" style="--i:13">n</span><span class="sm-u" style="--i:14">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:15">1</span><span class="sm-u" style="--i:16">1</span></span> <span class="sm-w"><span class="sm-u" style="--i:17">n</span><span class="sm-u" style="--i:18">ă</span><span class="sm-u" style="--i:19">m</span></span> <span class="sm-w"><span class="sm-u" style="--i:20">B</span><span class="sm-u" style="--i:21">í</span><span class="sm-u" style="--i:22">n</span><span class="sm-u" style="--i:23">h</span></span> <span class="sm-w"><span class="sm-u" style="--i:24">N</span><span class="sm-u" style="--i:25">g</span><span class="sm-u" style="--i:26">ọ</span><span class="sm-u" style="--i:27">)</span></span>
+<span class="sm-w"><span class="sm-u" style="--i:28">Đ</span><span class="sm-u" style="--i:29">ó</span><span class="sm-u" style="--i:30">n</span></span> <span class="sm-w"><span class="sm-u" style="--i:31">k</span><span class="sm-u" style="--i:32">h</span><span class="sm-u" style="--i:33">á</span><span class="sm-u" style="--i:34">c</span><span class="sm-u" style="--i:35">h</span></span> <span class="sm-w"><span class="sm-u" style="--i:36">l</span><span class="sm-u" style="--i:37">ú</span><span class="sm-u" style="--i:38">c</span></span> <span class="sm-w"><span class="sm-u" style="--i:39">1</span><span class="sm-u" style="--i:40">0</span><span class="sm-u" style="--i:41">:</span><span class="sm-u" style="--i:42">3</span><span class="sm-u" style="--i:43">0</span></span> <span class="sm-w"><span class="sm-u" style="--i:44">·</span></span> <span class="sm-w"><span class="sm-u" style="--i:45">L</span><span class="sm-u" style="--i:46">ễ</span></span> <span class="sm-w"><span class="sm-u" style="--i:47">v</span><span class="sm-u" style="--i:48">u</span></span> <span class="sm-w"><span class="sm-u" style="--i:49">q</span><span class="sm-u" style="--i:50">u</span><span class="sm-u" style="--i:51">y</span></span> <span class="sm-w"><span class="sm-u" style="--i:52">l</span><span class="sm-u" style="--i:53">ú</span><span class="sm-u" style="--i:54">c</span></span> <span class="sm-w"><span class="sm-u" style="--i:55">0</span><span class="sm-u" style="--i:56">9</span><span class="sm-u" style="--i:57">:</span><span class="sm-u" style="--i:58">0</span><span class="sm-u" style="--i:59">0</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:15.5%;top:477px;width:68.9%;z-index:10;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div aria-label="11:00 · CHỦ NHẬT" class="sm-txt" style="font-size:20px;font-weight:700;color:#001e40;text-align:center;line-height:1.5;letter-spacing:-1px;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:13;font-size:24px"><span class="sm-w"><span class="sm-u" style="--i:0">1</span><span class="sm-u" style="--i:1">1</span><span class="sm-u" style="--i:2">:</span><span class="sm-u" style="--i:3">0</span><span class="sm-u" style="--i:4">0</span></span> <span class="sm-w"><span class="sm-u" style="--i:5">·</span></span> <span class="sm-w"><span class="sm-u" style="--i:6">C</span><span class="sm-u" style="--i:7">H</span><span class="sm-u" style="--i:8">Ủ</span></span> <span class="sm-w"><span class="sm-u" style="--i:9">N</span><span class="sm-u" style="--i:10">H</span><span class="sm-u" style="--i:11">Ậ</span><span class="sm-u" style="--i:12">T</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:13.2%;top:36px;width:34.4%;z-index:12;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div aria-label="NHÀ GÁI" class="sm-txt" style="font-size:18px;font-weight:700;color:#001e40;text-align:right;line-height:1.5;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:6"><span class="sm-w"><span class="sm-u" style="--i:0">N</span><span class="sm-u" style="--i:1">H</span><span class="sm-u" style="--i:2">À</span></span> <span class="sm-w"><span class="sm-u" style="--i:3">G</span><span class="sm-u" style="--i:4">Á</span><span class="sm-u" style="--i:5">I</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:52.9%;top:36px;width:34.4%;z-index:14;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div aria-label="NHÀ TRAI" class="sm-txt" style="font-size:18px;font-weight:700;color:#001e40;text-align:left;line-height:1.5;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:7"><span class="sm-w"><span class="sm-u" style="--i:0">N</span><span class="sm-u" style="--i:1">H</span><span class="sm-u" style="--i:2">À</span></span> <span class="sm-w"><span class="sm-u" style="--i:3">T</span><span class="sm-u" style="--i:4">R</span><span class="sm-u" style="--i:5">A</span><span class="sm-u" style="--i:6">I</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:3.4%;top:65px;width:44.2%;z-index:15;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div aria-label="Ông Nguyễn Văn Tấn" class="sm-txt" style="font-size:16px;font-weight:500;color:#001e40;text-align:right;line-height:1.5;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:15;font-size:17px"><span class="sm-w"><span class="sm-u" style="--i:0">Ô</span><span class="sm-u" style="--i:1">n</span><span class="sm-u" style="--i:2">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:3">N</span><span class="sm-u" style="--i:4">g</span><span class="sm-u" style="--i:5">u</span><span class="sm-u" style="--i:6">y</span><span class="sm-u" style="--i:7">ễ</span><span class="sm-u" style="--i:8">n</span></span> <span class="sm-w"><span class="sm-u" style="--i:9">V</span><span class="sm-u" style="--i:10">ă</span><span class="sm-u" style="--i:11">n</span></span> <span class="sm-w"><span class="sm-u" style="--i:12">T</span><span class="sm-u" style="--i:13">ấ</span><span class="sm-u" style="--i:14">n</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:51%;top:65px;width:47%;z-index:16;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div aria-label="Bà Trần Ngọc Thanh Vân" class="sm-txt" style="font-size:16px;font-weight:500;color:#001e40;text-align:left;line-height:1.5;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:18;font-size:16px"><span class="sm-w"><span class="sm-u" style="--i:0">B</span><span class="sm-u" style="--i:1">à</span></span> <span class="sm-w"><span class="sm-u" style="--i:2">T</span><span class="sm-u" style="--i:3">r</span><span class="sm-u" style="--i:4">ầ</span><span class="sm-u" style="--i:5">n</span></span> <span class="sm-w"><span class="sm-u" style="--i:6">N</span><span class="sm-u" style="--i:7">g</span><span class="sm-u" style="--i:8">ọ</span><span class="sm-u" style="--i:9">c</span></span> <span class="sm-w"><span class="sm-u" style="--i:10">T</span><span class="sm-u" style="--i:11">h</span><span class="sm-u" style="--i:12">a</span><span class="sm-u" style="--i:13">n</span><span class="sm-u" style="--i:14">h</span></span> <span class="sm-w"><span class="sm-u" style="--i:15">V</span><span class="sm-u" style="--i:16">â</span><span class="sm-u" style="--i:17">n</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:6.3%;top:91px;width:41.3%;z-index:17;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div aria-label="Bà Đậu Thị Hoà" class="sm-txt" style="font-size:16px;font-weight:500;color:#001e40;text-align:right;line-height:1.5;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:11;font-size:17px"><span class="sm-w"><span class="sm-u" style="--i:0">B</span><span class="sm-u" style="--i:1">à</span></span> <span class="sm-w"><span class="sm-u" style="--i:2">Đ</span><span class="sm-u" style="--i:3">ậ</span><span class="sm-u" style="--i:4">u</span></span> <span class="sm-w"><span class="sm-u" style="--i:5">T</span><span class="sm-u" style="--i:6">h</span><span class="sm-u" style="--i:7">ị</span></span> <span class="sm-w"><span class="sm-u" style="--i:8">H</span><span class="sm-u" style="--i:9">o</span><span class="sm-u" style="--i:10">à</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:52.9%;top:91px;width:34.4%;z-index:18;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div aria-label="(goá phụ)" class="sm-txt" style="font-size:16px;font-weight:500;color:#001e40;text-align:left;line-height:1.5;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:8;font-size:16px"><span class="sm-w"><span class="sm-u" style="--i:0">(</span><span class="sm-u" style="--i:1">g</span><span class="sm-u" style="--i:2">o</span><span class="sm-u" style="--i:3">á</span></span> <span class="sm-w"><span class="sm-u" style="--i:4">p</span><span class="sm-u" style="--i:5">h</span><span class="sm-u" style="--i:6">ụ</span><span class="sm-u" style="--i:7">)</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-reveal-up" style="left:7.6%;top:222px;width:84.8%;height:16px;z-index:19;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><svg aria-hidden="true" style="display:block;width:100%;height:100%;overflow:visible" viewbox="0 0 356.16 16"><line stroke="#001e40" stroke-linecap="butt" stroke-width="2" x1="0" x2="356.15999999999997" y1="8" y2="8"></line></svg></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-blur-in" style="left:77.7%;top:855px;width:18.1%;z-index:20;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-blur-in" style="left:10.1%;top:921px;width:10.5%;z-index:21;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-fade" data-guest="true" style="left:4.6%;top:179px;width:90.8%;z-index:22;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div style="font-family:'Great Vibes', sans-serif;font-size:36px;font-weight:500;color:#001e40;text-align:center;width:100%;font-size:32px">Kính gửi quý gia đình</div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-slide-right" style="left:16.4%;top:546px;width:22.2%;z-index:25;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div style="font-size:18px;font-weight:700;color:#001e40;text-align:center;line-height:1.3;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%">THÁNG 12</div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-slide-right" style="left:61.9%;top:544px;width:22.2%;z-index:26;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div style="font-size:21px;font-weight:700;color:#001e40;text-align:center;line-height:1.3;font-family:'Lora', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%">2026</div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-rise" style="left:40.4%;top:512px;width:22.2%;z-index:28;--sm-delay:0s;--sm-dur:1.4s;animation-delay:0s;animation-duration:1.4s"><div style="font-size:70px;font-weight:400;color:#001e40;text-align:center;line-height:1.3;letter-spacing:1px;font-family:'1FTV VIP Riuka', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:0px 4px 12px rgba(60, 30, 30, 0.21)">20</div></div><div class="sm-el" style="left:16.8%;top:534px;width:21.9%;height:2px;z-index:23"><div style="width:100%;height:2px;background:#001e40"></div></div><div class="sm-el" style="left:16.9%;top:578px;width:21.8%;height:2px;z-index:24;box-shadow:0px 4px 12px 0px rgba(60, 30, 30, 0.21)"><div style="width:100%;height:2px;background:#001e40"></div></div><div class="sm-el" style="left:61.5%;top:577px;width:23.4%;height:2px;z-index:27;box-shadow:0px 4px 12px 0px rgba(60, 30, 30, 0.2)"><div style="width:100%;height:2px;background:#001e40"></div></div><div class="sm-el" style="left:61.5%;top:536px;width:23.4%;height:2px;z-index:29"><div style="width:100%;height:2px;background:#001e40"></div></div></div><div class="sm-el" data-sm-spill="" style="left:11.6%;top:783px;width:54%;rotate:5deg;z-index:1013"><div class="sm-loop"><img alt="" src="images/744c3b1abfa758fc.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div></div><div class="sm-section" id="countdown-section" style="height:820px;background:#ffffff;--sm-sh:820px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:0;width:100%;height:558px;z-index:1"><div style="width:100%;height:100%;overflow:hidden"><img alt="Thu Thuỷ &amp; Thanh Vũ" src="images/c839690-anh-cuoi-bac-them.webp" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"/></div></div><div class="sm-el" style="left:-1%;top:454px;width:101.4%;height:366px;z-index:2"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/de0fe33130bf76fb.webp" style="position:absolute;width:103.5383%;height:101.9417%;left:-1.7691%;top:0%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-blur-in" style="left:64.2%;top:568px;width:11.9%;z-index:3;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-fade" id="countdown" style="left:5%;top:597px;width:90%;z-index:4;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-content-scale" style="zoom:1.14"><div class="sm-countdown" style="font-family:'Lora', sans-serif"><div class="sm-countdown-box" style="background:#ededed00"><div class="sm-countdown-num" style="color:#001e40;font-size:32px;font-weight:600">00</div><div class="sm-countdown-label" style="color:#001e40;opacity:1">Ngày</div></div><div class="sm-countdown-box" style="background:#ededed00"><div class="sm-countdown-num" style="color:#001e40;font-size:32px;font-weight:600">00</div><div class="sm-countdown-label" style="color:#001e40;opacity:1">Giờ</div></div><div class="sm-countdown-box" style="background:#ededed00"><div class="sm-countdown-num" style="color:#001e40;font-size:32px;font-weight:600">00</div><div class="sm-countdown-label" style="color:#001e40;opacity:1">Phút</div></div><div class="sm-countdown-box" style="background:#ededed00"><div class="sm-countdown-num" style="color:#001e40;font-size:32px;font-weight:600">00</div><div class="sm-countdown-label" style="color:#001e40;opacity:1">Giây</div></div></div></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:12.4%;top:531px;width:74.6%;rotate:-6deg;z-index:5;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div aria-label="Countdown" class="sm-txt" style="font-size:50px;font-weight:400;color:#001e40;text-align:center;line-height:1.3;font-family:'Great Vibes', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:9"><span class="sm-w"><span class="sm-u" style="--i:0">C</span><span class="sm-u" style="--i:1">o</span><span class="sm-u" style="--i:2">u</span><span class="sm-u" style="--i:3">n</span><span class="sm-u" style="--i:4">t</span><span class="sm-u" style="--i:5">d</span><span class="sm-u" style="--i:6">o</span><span class="sm-u" style="--i:7">w</span><span class="sm-u" style="--i:8">n</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:30.8%;top:677px;width:90.7%;rotate:-6deg;z-index:6;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div aria-label="To Our Big Day" class="sm-txt" style="font-size:27px;font-weight:400;color:#001e40;text-align:center;line-height:1.3;font-family:'Great Vibes', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:11"><span class="sm-w"><span class="sm-u" style="--i:0">T</span><span class="sm-u" style="--i:1">o</span></span> <span class="sm-w"><span class="sm-u" style="--i:2">O</span><span class="sm-u" style="--i:3">u</span><span class="sm-u" style="--i:4">r</span></span> <span class="sm-w"><span class="sm-u" style="--i:5">B</span><span class="sm-u" style="--i:6">i</span><span class="sm-u" style="--i:7">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:8">D</span><span class="sm-u" style="--i:9">a</span><span class="sm-u" style="--i:10">y</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-grow-br" style="left:-2.9%;top:510px;width:22.9%;rotate:-180deg;z-index:7;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-loop"><img alt="" src="images/4558d1db377bf17f.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-blur-in" style="left:82.6%;top:515px;width:17.4%;z-index:8;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-blur-in" style="left:86.7%;top:618px;width:9.2%;z-index:9;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:-1.5%;top:-43px;width:102.9%;height:86px;z-index:10"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/e5297b26ccc65fbf.webp" style="position:absolute;width:100%;height:232.4006%;left:0%;top:-132.4006%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-blur-in" style="left:50.4%;top:0;width:14.1%;z-index:11;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:-9.3%;top:787px;width:118%;height:33px;z-index:12"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/d6c36247b2596c82.webp" style="position:absolute;width:100%;height:498.8075%;left:0%;top:-157.7057%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div></div><div class="sm-el" data-sm-spill="" style="left:22.9%;top:691px;width:48.9%;height:137px;rotate:12deg;z-index:1013"><div class="sm-loop"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/744c3b1abfa758fc.webp" style="position:absolute;width:100%;height:105.5276%;left:0%;top:0%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div></div></div><div class="sm-section" id="wedding-calendar" style="height:661px;background:#ffffff;--sm-sh:661px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:0;width:100%;height:661px;z-index:1"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/db8fa2eb4bc6b8d1.webp" style="position:absolute;width:110.3068%;height:116.0221%;left:-4.5012%;top:-7.4586%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-zoom" style="left:0%;top:138px;width:100%;z-index:2;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="calendar"><h3>Tháng 12 / 2026</h3><div class="calendar-grid"><b>CN</b><b>T2</b><b>T3</b><b>T4</b><b>T5</b><b>T6</b><b>T7</b><span class=""></span><span class=""></span><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="">6</span><span class="">7</span><span class="">8</span><span class="">9</span><span class="">10</span><span class="">11</span><span class="">12</span><span class="">13</span><span class="">14</span><span class="">15</span><span class="">16</span><span class="">17</span><span class="">18</span><span class="">19</span><span class="wedding-day">20</span><span class="">21</span><span class="">22</span><span class="">23</span><span class="">24</span><span class="">25</span><span class="">26</span><span class="">27</span><span class="">28</span><span class="">29</span><span class="">30</span><span class="">31</span><span class=""></span><span class=""></span></div></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:8.8%;top:46px;width:82.4%;z-index:3;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div aria-label="Save The Date" class="sm-txt" style="font-size:61px;font-weight:500;font-style:italic;color:#001e40;text-align:center;line-height:1.2;font-family:'Monsieur La Doulaise', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:11"><span class="sm-w"><span class="sm-u" style="--i:0">S</span><span class="sm-u" style="--i:1">a</span><span class="sm-u" style="--i:2">v</span><span class="sm-u" style="--i:3">e</span></span> <span class="sm-w"><span class="sm-u" style="--i:4">T</span><span class="sm-u" style="--i:5">h</span><span class="sm-u" style="--i:6">e</span></span> <span class="sm-w"><span class="sm-u" style="--i:7">D</span><span class="sm-u" style="--i:8">a</span><span class="sm-u" style="--i:9">t</span><span class="sm-u" style="--i:10">e</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-grow-bl" style="left:37.9%;top:434px;width:28%;rotate:10deg;z-index:4;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-loop"><img alt="" src="images/63340cd9e4193f9e.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:-12.4%;top:-24px;width:118%;height:70px;z-index:5"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/d6c36247b2596c82.webp" style="position:absolute;width:100%;height:226.6875%;left:0%;top:-71.6707%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div></div></div><div class="sm-section" id="love-story" style="height:738px;background:#ffffff;--sm-sh:738px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:-7px;width:100%;height:742px;z-index:1"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/1bf415c998e70c2c.webp" style="position:absolute;width:208.1784%;height:170.7317%;left:-108.1784%;top:0%;max-width:none;max-height:none;object-fit:cover;transform:rotate(180deg);transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:0%;top:632px;width:100%;height:106px;z-index:2"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/de0fe33130bf76fb.webp" style="position:absolute;width:103.1131%;height:341.4634%;left:-1.7619%;top:0%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:16.2%;top:104px;width:67.6%;rotate:-6deg;z-index:3;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div aria-label="Love Story" class="sm-txt" style="font-size:60px;font-weight:500;font-style:italic;color:#001e40;text-align:center;line-height:1.2;font-family:'Monsieur La Doulaise', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:9"><span class="sm-w"><span class="sm-u" style="--i:0">L</span><span class="sm-u" style="--i:1">o</span><span class="sm-u" style="--i:2">v</span><span class="sm-u" style="--i:3">e</span></span> <span class="sm-w"><span class="sm-u" style="--i:4">S</span><span class="sm-u" style="--i:5">t</span><span class="sm-u" style="--i:6">o</span><span class="sm-u" style="--i:7">r</span><span class="sm-u" style="--i:8">y</span></span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-grow-tr" style="left:40.1%;top:25px;width:19.8%;z-index:4;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-loop"><img alt="" src="images/209b6b664752cb3e.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-rise" style="left:11.8%;top:211px;width:82.6%;z-index:5;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div aria-label="Chúng ta gặp nhau vào một ngày bình thường, nhưng khoảnh khắc ấy không hề bình thường mà trở nên thật đặc biệt. Từng bước làm quen, chúng ta học cách yêu thương, chia sẻ cùng nhau và cùng mơ về một tương lai. " class="sm-txt" style="font-size:18px;font-weight:700;color:#001e40;text-align:left;line-height:2;letter-spacing:0.5px;font-family:'Dancing Script', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:0px 8px 18px rgba(60, 30, 30, 0.28);--n:165"><span class="sm-w"><span class="sm-u" style="--i:0">C</span><span class="sm-u" style="--i:1">h</span><span class="sm-u" style="--i:2">ú</span><span class="sm-u" style="--i:3">n</span><span class="sm-u" style="--i:4">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:5">t</span><span class="sm-u" style="--i:6">a</span></span> <span class="sm-w"><span class="sm-u" style="--i:7">g</span><span class="sm-u" style="--i:8">ặ</span><span class="sm-u" style="--i:9">p</span></span> <span class="sm-w"><span class="sm-u" style="--i:10">n</span><span class="sm-u" style="--i:11">h</span><span class="sm-u" style="--i:12">a</span><span class="sm-u" style="--i:13">u</span></span> <span class="sm-w"><span class="sm-u" style="--i:14">v</span><span class="sm-u" style="--i:15">à</span><span class="sm-u" style="--i:16">o</span></span> <span class="sm-w"><span class="sm-u" style="--i:17">m</span><span class="sm-u" style="--i:18">ộ</span><span class="sm-u" style="--i:19">t</span></span> <span class="sm-w"><span class="sm-u" style="--i:20">n</span><span class="sm-u" style="--i:21">g</span><span class="sm-u" style="--i:22">à</span><span class="sm-u" style="--i:23">y</span></span> <span class="sm-w"><span class="sm-u" style="--i:24">b</span><span class="sm-u" style="--i:25">ì</span><span class="sm-u" style="--i:26">n</span><span class="sm-u" style="--i:27">h</span></span> <span class="sm-w"><span class="sm-u" style="--i:28">t</span><span class="sm-u" style="--i:29">h</span><span class="sm-u" style="--i:30">ư</span><span class="sm-u" style="--i:31">ờ</span><span class="sm-u" style="--i:32">n</span><span class="sm-u" style="--i:33">g</span><span class="sm-u" style="--i:34">,</span></span> <span class="sm-w"><span class="sm-u" style="--i:35">n</span><span class="sm-u" style="--i:36">h</span><span class="sm-u" style="--i:37">ư</span><span class="sm-u" style="--i:38">n</span><span class="sm-u" style="--i:39">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:40">k</span><span class="sm-u" style="--i:41">h</span><span class="sm-u" style="--i:42">o</span><span class="sm-u" style="--i:43">ả</span><span class="sm-u" style="--i:44">n</span><span class="sm-u" style="--i:45">h</span></span> <span class="sm-w"><span class="sm-u" style="--i:46">k</span><span class="sm-u" style="--i:47">h</span><span class="sm-u" style="--i:48">ắ</span><span class="sm-u" style="--i:49">c</span></span> <span class="sm-w"><span class="sm-u" style="--i:50">ấ</span><span class="sm-u" style="--i:51">y</span></span> <span class="sm-w"><span class="sm-u" style="--i:52">k</span><span class="sm-u" style="--i:53">h</span><span class="sm-u" style="--i:54">ô</span><span class="sm-u" style="--i:55">n</span><span class="sm-u" style="--i:56">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:57">h</span><span class="sm-u" style="--i:58">ề</span></span> <span class="sm-w"><span class="sm-u" style="--i:59">b</span><span class="sm-u" style="--i:60">ì</span><span class="sm-u" style="--i:61">n</span><span class="sm-u" style="--i:62">h</span></span> <span class="sm-w"><span class="sm-u" style="--i:63">t</span><span class="sm-u" style="--i:64">h</span><span class="sm-u" style="--i:65">ư</span><span class="sm-u" style="--i:66">ờ</span><span class="sm-u" style="--i:67">n</span><span class="sm-u" style="--i:68">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:69">m</span><span class="sm-u" style="--i:70">à</span></span> <span class="sm-w"><span class="sm-u" style="--i:71">t</span><span class="sm-u" style="--i:72">r</span><span class="sm-u" style="--i:73">ở</span></span> <span class="sm-w"><span class="sm-u" style="--i:74">n</span><span class="sm-u" style="--i:75">ê</span><span class="sm-u" style="--i:76">n</span></span> <span class="sm-w"><span class="sm-u" style="--i:77">t</span><span class="sm-u" style="--i:78">h</span><span class="sm-u" style="--i:79">ậ</span><span class="sm-u" style="--i:80">t</span></span> <span class="sm-w"><span class="sm-u" style="--i:81">đ</span><span class="sm-u" style="--i:82">ặ</span><span class="sm-u" style="--i:83">c</span></span> <span class="sm-w"><span class="sm-u" style="--i:84">b</span><span class="sm-u" style="--i:85">i</span><span class="sm-u" style="--i:86">ệ</span><span class="sm-u" style="--i:87">t</span><span class="sm-u" style="--i:88">.</span></span> <span class="sm-w"><span class="sm-u" style="--i:89">T</span><span class="sm-u" style="--i:90">ừ</span><span class="sm-u" style="--i:91">n</span><span class="sm-u" style="--i:92">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:93">b</span><span class="sm-u" style="--i:94">ư</span><span class="sm-u" style="--i:95">ớ</span><span class="sm-u" style="--i:96">c</span></span> <span class="sm-w"><span class="sm-u" style="--i:97">l</span><span class="sm-u" style="--i:98">à</span><span class="sm-u" style="--i:99">m</span></span> <span class="sm-w"><span class="sm-u" style="--i:100">q</span><span class="sm-u" style="--i:101">u</span><span class="sm-u" style="--i:102">e</span><span class="sm-u" style="--i:103">n</span><span class="sm-u" style="--i:104">,</span></span> <span class="sm-w"><span class="sm-u" style="--i:105">c</span><span class="sm-u" style="--i:106">h</span><span class="sm-u" style="--i:107">ú</span><span class="sm-u" style="--i:108">n</span><span class="sm-u" style="--i:109">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:110">t</span><span class="sm-u" style="--i:111">a</span></span> <span class="sm-w"><span class="sm-u" style="--i:112">h</span><span class="sm-u" style="--i:113">ọ</span><span class="sm-u" style="--i:114">c</span></span> <span class="sm-w"><span class="sm-u" style="--i:115">c</span><span class="sm-u" style="--i:116">á</span><span class="sm-u" style="--i:117">c</span><span class="sm-u" style="--i:118">h</span></span> <span class="sm-w"><span class="sm-u" style="--i:119">y</span><span class="sm-u" style="--i:120">ê</span><span class="sm-u" style="--i:121">u</span></span> <span class="sm-w"><span class="sm-u" style="--i:122">t</span><span class="sm-u" style="--i:123">h</span><span class="sm-u" style="--i:124">ư</span><span class="sm-u" style="--i:125">ơ</span><span class="sm-u" style="--i:126">n</span><span class="sm-u" style="--i:127">g</span><span class="sm-u" style="--i:128">,</span></span> <span class="sm-w"><span class="sm-u" style="--i:129">c</span><span class="sm-u" style="--i:130">h</span><span class="sm-u" style="--i:131">i</span><span class="sm-u" style="--i:132">a</span></span> <span class="sm-w"><span class="sm-u" style="--i:133">s</span><span class="sm-u" style="--i:134">ẻ</span></span> <span class="sm-w"><span class="sm-u" style="--i:135">c</span><span class="sm-u" style="--i:136">ù</span><span class="sm-u" style="--i:137">n</span><span class="sm-u" style="--i:138">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:139">n</span><span class="sm-u" style="--i:140">h</span><span class="sm-u" style="--i:141">a</span><span class="sm-u" style="--i:142">u</span></span> <span class="sm-w"><span class="sm-u" style="--i:143">v</span><span class="sm-u" style="--i:144">à</span></span> <span class="sm-w"><span class="sm-u" style="--i:145">c</span><span class="sm-u" style="--i:146">ù</span><span class="sm-u" style="--i:147">n</span><span class="sm-u" style="--i:148">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:149">m</span><span class="sm-u" style="--i:150">ơ</span></span> <span class="sm-w"><span class="sm-u" style="--i:151">v</span><span class="sm-u" style="--i:152">ề</span></span> <span class="sm-w"><span class="sm-u" style="--i:153">m</span><span class="sm-u" style="--i:154">ộ</span><span class="sm-u" style="--i:155">t</span></span> <span class="sm-w"><span class="sm-u" style="--i:156">t</span><span class="sm-u" style="--i:157">ư</span><span class="sm-u" style="--i:158">ơ</span><span class="sm-u" style="--i:159">n</span><span class="sm-u" style="--i:160">g</span></span> <span class="sm-w"><span class="sm-u" style="--i:161">l</span><span class="sm-u" style="--i:162">a</span><span class="sm-u" style="--i:163">i</span><span class="sm-u" style="--i:164">.</span></span> </div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-words-fade" style="left:11.8%;top:407px;width:82.6%;z-index:6;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div aria-label="Và rồi, hôm nay giấc mơ ấy thành hiện thực, chúng ta sẽ bắt đầu một hành trình mới với trái tim luôn hướng về nhau. Cảm ơn vì đã luôn ở bên nhau." class="sm-txt" style="font-size:18px;font-weight:700;color:#001e40;text-align:left;line-height:2;letter-spacing:0.5px;font-family:'Dancing Script', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:34"><span class="sm-u" style="--i:0">Và</span> <span class="sm-u" style="--i:1">rồi,</span> <span class="sm-u" style="--i:2">hôm</span> <span class="sm-u" style="--i:3">nay</span> <span class="sm-u" style="--i:4">giấc</span> <span class="sm-u" style="--i:5">mơ</span> <span class="sm-u" style="--i:6">ấy</span> <span class="sm-u" style="--i:7">thành</span> <span class="sm-u" style="--i:8">hiện</span> <span class="sm-u" style="--i:9">thực,</span> <span class="sm-u" style="--i:10">chúng</span> <span class="sm-u" style="--i:11">ta</span> <span class="sm-u" style="--i:12">sẽ</span> <span class="sm-u" style="--i:13">bắt</span> <span class="sm-u" style="--i:14">đầu</span> <span class="sm-u" style="--i:15">một</span> <span class="sm-u" style="--i:16">hành</span> <span class="sm-u" style="--i:17">trình</span> <span class="sm-u" style="--i:18">mới</span> <span class="sm-u" style="--i:19">với</span> <span class="sm-u" style="--i:20">trái</span> <span class="sm-u" style="--i:21">tim</span> <span class="sm-u" style="--i:22">luôn</span> <span class="sm-u" style="--i:23">hướng</span> <span class="sm-u" style="--i:24">về</span> <span class="sm-u" style="--i:25">nhau.</span> <span class="sm-u" style="--i:26">Cảm</span> <span class="sm-u" style="--i:27">ơn</span> <span class="sm-u" style="--i:28">vì</span> <span class="sm-u" style="--i:29">đã</span> <span class="sm-u" style="--i:30">luôn</span> <span class="sm-u" style="--i:31">ở</span> <span class="sm-u" style="--i:32">bên</span> <span class="sm-u" style="--i:33">nhau.</span></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-flip" style="left:10%;top:566px;width:80%;z-index:7;white-space:nowrap;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div class="sm-loop"><div style="font-size:44px;font-weight:300;font-style:italic;color:#001e40;text-align:center;line-height:1.5;font-family:'Ephesis', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;font-size:40px">Thu Thuỷ &amp; Thanh Vũ</div></div></div><div class="sm-el" style="left:42.4%;top:644px;width:15.2%;z-index:8"><img alt="" src="images/c57ef1fff9b522b2.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:21.5%;top:541px;width:57%;z-index:9;--sm-delay:.5s;--sm-dur:1.4s;animation-delay:.5s;animation-duration:1.4s"><div aria-label="With all our love." class="sm-txt" style="font-size:24px;font-weight:300;font-style:italic;color:#001e40;text-align:center;line-height:1.5;font-family:'Dancing Script', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;--n:15"><span class="sm-w"><span class="sm-u" style="--i:0">W</span><span class="sm-u" style="--i:1">i</span><span class="sm-u" style="--i:2">t</span><span class="sm-u" style="--i:3">h</span></span> <span class="sm-w"><span class="sm-u" style="--i:4">a</span><span class="sm-u" style="--i:5">l</span><span class="sm-u" style="--i:6">l</span></span> <span class="sm-w"><span class="sm-u" style="--i:7">o</span><span class="sm-u" style="--i:8">u</span><span class="sm-u" style="--i:9">r</span></span> <span class="sm-w"><span class="sm-u" style="--i:10">l</span><span class="sm-u" style="--i:11">o</span><span class="sm-u" style="--i:12">v</span><span class="sm-u" style="--i:13">e</span><span class="sm-u" style="--i:14">.</span></span></div></div><div class="sm-el" style="left:-7%;top:690px;width:114.1%;height:48px;z-index:10"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/b1b64069b90218ba.webp" style="position:absolute;width:100%;height:1354.8387%;left:0%;top:-19.3548%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div></div></div><div class="sm-section" id="timeline" style="height:538px;background:#ffffff;--sm-sh:538px"><div class="sm-clip"><div class="sm-el" style="left:-7%;top:0;width:114.1%;height:537px;z-index:1"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/b1b64069b90218ba.webp" style="position:absolute;width:100%;height:121.3873%;left:0%;top:-11.8497%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:-7.3%;top:10px;width:96%;z-index:2;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div aria-label="Timeline" class="sm-txt" style="font-size:102px;font-weight:500;font-style:italic;color:#001e40;text-align:center;line-height:1.2;font-family:'MTD SpringVibes Floral Light', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:8"><span class="sm-w"><span class="sm-u" style="--i:0">T</span><span class="sm-u" style="--i:1">i</span><span class="sm-u" style="--i:2">m</span><span class="sm-u" style="--i:3">e</span><span class="sm-u" style="--i:4">l</span><span class="sm-u" style="--i:5">i</span><span class="sm-u" style="--i:6">n</span><span class="sm-u" style="--i:7">e</span></span></div></div><div class="sm-el" style="left:0%;top:431px;width:100%;height:107px;z-index:3"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/de0fe33130bf76fb.webp" style="position:absolute;width:103.1131%;height:341.4634%;left:-1.7619%;top:0%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-slide-right" style="left:16.9%;top:198px;width:30%;z-index:4;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-content-scale" style="zoom:1.04;font-size:19px">09:00
+LỄ VU QUY</div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-slide-right" style="left:13.2%;top:340px;width:33.7%;z-index:5;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-content-scale" style="zoom:1.04;font-size:19px">11:00
+KHAI TIỆC</div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-slide-left" style="left:52.6%;top:272px;width:38.4%;z-index:6;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-content-scale" style="zoom:1.04;font-size:19px">10:30
+ĐÓN KHÁCH</div></div><div class="sm-el" style="left:22.4%;top:275px;width:55.3%;height:16px;rotate:90deg;z-index:7"><svg aria-hidden="true" style="display:block;width:100%;height:100%;overflow:visible" viewbox="0 0 232.26 16"><line stroke="#3d5e83" stroke-linecap="butt" stroke-width="2" x1="0" x2="232.25999999999996" y1="8" y2="8"></line></svg></div><div class="sm-el" style="left:48.4%;top:203px;width:3.2%;height:13px;z-index:8"><div style="position:relative;width:100%;height:100%"><div style="width:100%;height:100%;min-height:13px;background-color:#3d5e83;border-radius:50%;box-shadow:inset 0px 4px 16px 0px rgba(60, 30, 30, 0.3)"></div></div></div><div class="sm-el" style="left:48.4%;top:275px;width:3.2%;height:13px;z-index:9"><div style="position:relative;width:100%;height:100%"><div style="width:100%;height:100%;min-height:13px;background-color:#3d5e83;border-radius:50%"></div></div></div><div class="sm-el" style="left:48.4%;top:343px;width:3.2%;height:13px;z-index:10"><div style="position:relative;width:100%;height:100%"><div style="width:100%;height:100%;min-height:13px;background-color:#3d5e83;border-radius:50%"></div></div></div><div class="sm-el" style="left:44.3%;top:459px;width:11.4%;z-index:11"><img alt="" src="images/317eadf15a1d3bf4.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-hang" style="left:5.2%;top:174px;width:13.2%;rotate:10deg;z-index:12;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><img alt="" src="images/415b1beea8542e27.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-hang" style="left:87.5%;top:260px;width:11.7%;rotate:-10deg;z-index:13;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><img alt="" src="images/77d114e608db609c.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-hang" style="left:6.2%;top:327px;width:10.7%;rotate:8deg;z-index:14;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><img alt="" src="images/afc57da2c0cdb9fa.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div></div><div class="sm-section" id="album" style="height:721px;background:#ffffff;--sm-sh:721px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:-27px;width:100%;height:748px;z-index:0"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/b1b64069b90218ba.webp" style="position:absolute;width:100%;height:121.3873%;left:0%;top:-11.8497%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:43.4%;top:522px;width:42%;z-index:1"><div style="font-size:44px;font-weight:400;font-style:italic;color:#10243a;text-align:center;line-height:1.15;font-family:'Playfair Display', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%">Album</div></div><div class="sm-el" style="left:5%;top:46px;width:90%;z-index:2"><div class="sm-content-scale" style="zoom:0.93"><div aria-label="Album ảnh cưới, vuốt ngang để xem ảnh" class="sm-gallery-carousel" style="gap:8px" tabindex="0"><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 1" data-sm-photo="images/PHU00051.webp" src="images/PHU00051.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 2" data-sm-photo="images/PHU00078.webp" src="images/PHU00078.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 3" data-sm-photo="images/PHU00086.webp" src="images/PHU00086.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 4" data-sm-photo="images/PHU00152.webp" src="images/PHU00152.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 5" data-sm-photo="images/a587d61-anh-cuoi-can-canh.webp" src="images/a587d61-anh-cuoi-can-canh.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 6" data-sm-photo="images/PHU00174.webp" src="images/PHU00174.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 7" data-sm-photo="images/PHU00225.webp" src="images/PHU00225.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 8" data-sm-photo="images/PHU00292.webp" src="images/PHU00292.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 9" data-sm-photo="images/PHU00480.webp" src="images/PHU00480.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 10" data-sm-photo="images/c839690-anh-cuoi-bac-them.webp" src="images/c839690-anh-cuoi-bac-them.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 11" data-sm-photo="images/PHU00613.webp" src="images/PHU00613.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 12" data-sm-photo="images/009f12d-anh-cuoi-tung-hoa.webp" src="images/009f12d-anh-cuoi-tung-hoa.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 13" data-sm-photo="images/PHU00713.webp" src="images/PHU00713.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 14" data-sm-photo="images/c6c6165-anh-cuoi-ben-nhau.webp" src="images/c6c6165-anh-cuoi-ben-nhau.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 15" data-sm-photo="images/PHU00762.webp" src="images/PHU00762.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 16" data-sm-photo="images/PHU00942.webp" src="images/PHU00942.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 17" data-sm-photo="images/PHU00967.webp" src="images/PHU00967.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 18" data-sm-photo="images/PHU00984.webp" src="images/PHU00984.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 19" data-sm-photo="images/PHU01098.webp" src="images/PHU01098.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/><img alt="Thu Thuỷ &amp; Thanh Vũ · Ảnh cưới 20" data-sm-photo="images/PHU09938.webp" src="images/PHU09938.webp" style="width:80%;flex-shrink:0;object-fit:cover;aspect-ratio:3/4"/></div></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-grow-tl" style="left:33.7%;top:564px;width:27.6%;rotate:-67deg;z-index:4;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><img alt="" src="images/51cbe2646ee5740f.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-blur-in" style="left:85.4%;top:601px;width:12.4%;z-index:5;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-blur-in" style="left:61.7%;top:485px;width:12%;z-index:6;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-blur-in" style="left:7.7%;top:556px;width:12%;z-index:7;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:0%;top:-27px;width:100%;height:110px;rotate:180deg;z-index:8"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/de0fe33130bf76fb.webp" style="position:absolute;width:103.1131%;height:341.4634%;left:-1.7619%;top:0%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-blur-in" style="left:82.5%;top:10px;width:12.4%;z-index:9;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div class="sm-loop"><img alt="" src="images/63c42854b2c146f6.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" style="left:5%;top:495px;width:41.7%;z-index:10"><div style="font-size:106px;font-weight:400;color:#10243a;text-align:center;line-height:1.15;font-family:'MTD SpringVibes Floral Light', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%">The</div></div></div></div><div class="sm-section" id="rsvp" style="height:577px;background:#ffffff;--sm-sh:577px"><div class="sm-clip"><div class="sm-el" style="left:-7%;top:-50px;width:114.1%;height:627px;z-index:1"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/b1b64069b90218ba.webp" style="position:absolute;width:100%;height:121.3873%;left:0%;top:-5.7803%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el sm-widget sm-anim-pending" data-entrance="sm-anim-fade" style="left:5.1%;top:125px;width:90%;z-index:2;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><form id="rsvpForm"><input aria-label="Họ và tên" autocomplete="name" maxlength="80" name="guestName" placeholder="Tên của bạn" required=""/><fieldset><legend>Bạn sẽ tham dự chứ? *</legend><label><input checked="" name="attend" type="radio" value="yes"/> Vui mừng chấp nhận</label><label><input name="attend" type="radio" value="no"/> Rất tiếc không thể tham dự</label></fieldset><label>Số lượng khách trong bữa tiệc của bạn<input max="30" min="1" name="numGuest" required="" type="number" value="1"/></label><label>Lời chúc gửi đến chúng mình<textarea maxlength="600" name="wish" rows="2"></textarea></label><button type="submit">GỬI PHẢN HỒI</button><p id="rsvpStatus" role="status"></p></form></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-fade" style="left:9.3%;top:95px;width:81.5%;z-index:3;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div style="font-size:14px;font-weight:700;color:#6b6b6b;text-align:center;line-height:1.15;font-family:'Cormorant Garamond', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%">Sự hiện diện của bạn là niềm vui của Cô Dâu và Chú Rể</div></div><div class="sm-el sm-anim-pending" data-entrance="sm-anim-letters-blur" style="left:8.6%;top:40px;width:82.8%;z-index:4;--sm-delay:0s;--sm-dur:2.6s;animation-delay:0s;animation-duration:2.6s"><div aria-label="Xác Nhận Tham Dự" class="sm-txt" style="font-size:46px;font-weight:500;font-style:italic;color:#001e40;text-align:center;line-height:1.2;font-family:'Great Vibes', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%;text-shadow:2px 3px 6px rgba(0, 0, 0, 0.35);--n:13"><span class="sm-w"><span class="sm-u" style="--i:0">X</span><span class="sm-u" style="--i:1">á</span><span class="sm-u" style="--i:2">c</span></span> <span class="sm-w"><span class="sm-u" style="--i:3">N</span><span class="sm-u" style="--i:4">h</span><span class="sm-u" style="--i:5">ậ</span><span class="sm-u" style="--i:6">n</span></span> <span class="sm-w"><span class="sm-u" style="--i:7">T</span><span class="sm-u" style="--i:8">h</span><span class="sm-u" style="--i:9">a</span><span class="sm-u" style="--i:10">m</span></span> <span class="sm-w"><span class="sm-u" style="--i:11">D</span><span class="sm-u" style="--i:12">ự</span></span></div></div><div class="sm-el" style="left:-10.9%;top:-12px;width:114.1%;height:43px;z-index:5"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/b1b64069b90218ba.webp" style="position:absolute;width:100%;height:1500%;left:0%;top:-1385.7143%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div></div></div><div class="sm-section" id="thanks" style="height:513px;background-image:url(images/cd103e59418c84ce.webp);background-size:cover;background-position:center;--sm-sh:513px"><div class="sm-clip"><div class="sm-el" style="left:0%;top:309px;width:95%;z-index:1"><div style="font-size:108px;font-weight:500;color:#10243a;text-align:center;line-height:1.2;font-family:'MTD SpringVibes Floral Light', sans-serif;white-space:pre-wrap;word-break:break-word;width:100%">Thank you!</div></div><div class="sm-el" style="width:100%;height:100%;overflow:hidden"><img alt="Thu Thuỷ &amp; Thanh Vũ" src="images/a587d61-anh-cuoi-can-canh.webp" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"/></div><div class="sm-el" style="left:-9.4%;top:241px;width:118.8%;height:68px;z-index:5"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/d6c36247b2596c82.webp" style="position:absolute;width:100%;height:232.3547%;left:0%;top:-67.2125%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div><div class="sm-el" style="left:44.3%;top:439px;width:11.4%;z-index:8"><img alt="" src="images/317eadf15a1d3bf4.webp" style="width:100%;height:auto;border-radius:0;display:block"/></div></div><div class="sm-el" data-sm-spill="" style="left:-9%;top:-21px;width:118%;height:70px;z-index:1007"><div style="position:relative;width:100%;height:100%;overflow:hidden"><img alt="" src="images/d6c36247b2596c82.webp" style="position:absolute;width:100%;height:226.6875%;left:0%;top:-71.6707%;max-width:none;max-height:none;object-fit:cover;transform-origin:center;display:block"/></div></div></div></div></div></div><audio id="music" loop="" preload="none" src="music.mp3"></audio><button aria-label="Bật nhạc nền" id="musicToggle">♫</button><button aria-label="Về đầu thiệp" id="topButton">↑</button><dialog id="photoDialog"><button aria-label="Đóng ảnh" id="closePhoto">×</button><img alt="Ảnh cưới Thu Thuỷ &amp; Thanh Vũ" id="largePhoto"/></dialog><div class="admin-root" id="adminRoot">
 <div class="adm-wrap">
 <div class="adm-gate" id="admGate">
 <h2>Trang quản trị</h2>
@@ -452,24 +1514,28 @@ KHAI TIỆC</div><div class="sm-el" style="left:52.6%;top:272px;width:38.4%;z-in
 const $=s=>document.querySelector(s), photos=["images/PHU00051.webp", "images/PHU00078.webp", "images/PHU00086.webp", "images/PHU00152.webp", "images/a587d61-anh-cuoi-can-canh.webp", "images/PHU00174.webp", "images/PHU00225.webp", "images/PHU00292.webp", "images/PHU00480.webp", "images/c839690-anh-cuoi-bac-them.webp", "images/PHU00613.webp", "images/009f12d-anh-cuoi-tung-hoa.webp", "images/PHU00713.webp", "images/c6c6165-anh-cuoi-ben-nhau.webp", "images/PHU00762.webp", "images/PHU00942.webp", "images/PHU00967.webp", "images/PHU00984.webp", "images/PHU01098.webp", "images/PHU09938.webp"];
 const music=$('#music'), isAdmin=()=>location.hash.toLowerCase()==='#admin';
 const guest=new URLSearchParams(location.search).get('to')||new URLSearchParams(location.search).get('guest');
-if(guest){document.querySelectorAll('[data-guest]').forEach(e=>e.textContent='Kính gửi '+guest.slice(0,80));$('#rsvpForm [name=guestName]').value=guest.slice(0,80)}
+if(guest){document.querySelectorAll('[data-guest]').forEach(e=>{const target=e.querySelector('.sm-txt')||e.firstElementChild||e;target.textContent='Kính gửi '+guest.slice(0,80)});$('#rsvpForm [name=guestName]').value=guest.slice(0,80)}
 function fit(){const wrap=$('#invitation'),card=$('#scaledCard'),scale=Math.min(wrap.clientWidth/420,1);card.style.transform=`scale(${scale})`;wrap.style.height=card.scrollHeight*scale+'px'}
 new ResizeObserver(fit).observe($('#invitation'));window.addEventListener('load',fit);document.fonts.ready.then(fit);
 function mute(){music.pause();$('#musicToggle').textContent='♫';$('#musicToggle').setAttribute('aria-label','Bật nhạc nền')}
 async function play(){if(isAdmin())return;try{await music.play();$('#musicToggle').textContent='Ⅱ';$('#musicToggle').setAttribute('aria-label','Tắt nhạc nền')}catch{mute()}}
-$('#openInvite').addEventListener('click',()=>{$('#gate').classList.add('opened');play()});
+let entered=false,opening=false;
+const entrances=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;el.classList.remove('sm-anim-pending');el.classList.add(el.dataset.entrance);entrances.unobserve(el)}}),{threshold:.12});
+function enter(){if(entered)return;entered=true;$('#openingVideo').pause();$('#gate').classList.add('opened');document.body.classList.add('invite-open');document.querySelectorAll('[data-entrance]').forEach(el=>entrances.observe(el));fit()}
+$('#openInvite').addEventListener('click',async()=>{if(opening)return;opening=true;$('#gate').classList.add('playing');play();try{await $('#openingVideo').play()}catch{enter()}});
+$('#openingVideo').addEventListener('ended',enter);$('#openingVideo').addEventListener('error',()=>{if(opening)enter()});$('#skipIntro').addEventListener('click',()=>{play();enter()});
 $('#musicToggle').addEventListener('click',()=>music.paused?play():mute());
-function adminRoute(){if(isAdmin()){mute();$('#gate').classList.add('opened');$('#musicToggle').hidden=true;$('#topButton').hidden=true}else{$('#musicToggle').hidden=false;$('#topButton').hidden=false}}
+function adminRoute(){if(isAdmin()){mute();enter();$('#musicToggle').hidden=true;$('#topButton').hidden=true}else{$('#musicToggle').hidden=false;$('#topButton').hidden=false}}
 window.addEventListener('hashchange',adminRoute);adminRoute();
 $('#topButton').addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
-function tick(){let n=Math.max(0,Date.parse('2026-12-20T09:00:00+07:00')-Date.now());const parts=[86400000,3600000,60000,1000].map(unit=>{let v=Math.floor(n/unit);n%=unit;return String(v).padStart(2,'0')});$('#countdown').innerHTML=parts.map((v,i)=>`<span><strong>${v}</strong>${['Ngày','Giờ','Phút','Giây'][i]}</span>`).join('')}
+function tick(){let n=Math.max(0,Date.parse('2026-12-20T09:00:00+07:00')-Date.now());const parts=[86400000,3600000,60000,1000].map(unit=>{let v=Math.floor(n/unit);n%=unit;return String(v).padStart(2,'0')});document.querySelectorAll('#countdown .sm-countdown-num').forEach((el,i)=>el.textContent=parts[i])}
 tick();setInterval(tick,1000);
-let page=0;const last=Math.ceil(photos.length/2)-1;
-function render(){const left=photos[page*2],right=photos[page*2+1]||left;$('#pageLeft').src=left;$('#pageRight').src=right;$('#pageLeft').alt='Thu Thuỷ & Thanh Vũ · Ảnh '+(page*2+1);$('#pageRight').alt='Thu Thuỷ & Thanh Vũ · Ảnh '+Math.min(page*2+2,photos.length);$('#bookCount').textContent=(page+1)+' / '+(last+1);$('#bookPrev').disabled=page===0;$('#bookNext').disabled=page===last}
-function turn(delta){let next=Math.min(last,Math.max(0,page+delta));if(next===page)return;page=next;render();$('.book-pages').classList.remove('turn');requestAnimationFrame(()=>$('.book-pages').classList.add('turn'))}
-$('#bookPrev').addEventListener('click',()=>turn(-1));$('#bookNext').addEventListener('click',()=>turn(1));$('.book').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();turn(1)}if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}});
-let touchX=0,moved=false;$('.book').addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;moved=false},{passive:true});$('.book').addEventListener('touchend',e=>{const delta=e.changedTouches[0].clientX-touchX;if(Math.abs(delta)>45){moved=true;turn(delta<0?1:-1)}},{passive:true});
-document.querySelectorAll('.book-pages img').forEach(im=>im.addEventListener('click',()=>{if(moved){moved=false;return}$('#largePhoto').src=im.src;$('#photoDialog').showModal()}));$('#closePhoto').addEventListener('click',()=>$('#photoDialog').close());$('#photoDialog').addEventListener('click',e=>{if(e.target===$('#photoDialog'))$('#photoDialog').close()});render();
+const carousel=$('.sm-gallery-carousel');let touched=false,touchX=0;carousel.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;touched=false},{passive:true});carousel.addEventListener('touchend',e=>{touched=Math.abs(e.changedTouches[0].clientX-touchX)>20},{passive:true});
+carousel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();carousel.scrollBy({left:(e.key==='ArrowRight'?1:-1)*carousel.clientWidth*.8,behavior:'smooth'})}});
+document.querySelectorAll('[data-sm-photo]').forEach(im=>im.addEventListener('click',()=>{if(touched){touched=false;return}$('#largePhoto').src=im.src;$('#photoDialog').showModal()}));$('#closePhoto').addEventListener('click',()=>$('#photoDialog').close());$('#photoDialog').addEventListener('click',e=>{if(e.target===$('#photoDialog'))$('#photoDialog').close()});
+document.addEventListener('DOMContentLoaded',()=>{
+const menu=$('#guestMenu');$('#guestMenuButton').addEventListener('click',()=>{if($('#guestTools').classList.contains('collapsed')){$('#guestTools').classList.remove('collapsed');return}menu.hidden=!menu.hidden});$('#collapseGuest').addEventListener('click',()=>{menu.hidden=true;$('#guestTools').classList.add('collapsed')});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.hidden=true));$('#wishShortcut').addEventListener('click',()=>{$('#rsvp').scrollIntoView({behavior:'smooth'});$('#rsvpForm textarea').focus({preventScroll:true})});let hearts=0;$('#heartButton').addEventListener('click',()=>{$('#heartCount').textContent=++hearts;const el=document.createElement('span');el.className='flying-heart';el.textContent='♥';document.body.append(el);el.addEventListener('animationend',()=>el.remove())});
+});
 $('#rsvpForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,status=$('#rsvpStatus'),button=form.querySelector('button'),data=new FormData(form),guestName=String(data.get('guestName')).trim(),wish=String(data.get('wish')).trim(),attend=String(data.get('attend')),numGuest=attend==='yes'?Number(data.get('numGuest')):0;
 if(!guestName||guestName.length>80||wish.length>600||!Number.isInteger(numGuest)||numGuest<0||numGuest>30){status.textContent='Anh/chị vui lòng kiểm tra tên và số người tham dự.';return}
 button.disabled=true;status.textContent='Đang gửi phản hồi…';
@@ -993,4 +2059,4 @@ window.dispatchEvent(new Event("weddingdb-ready"));</script><script>
   window.addEventListener('qk-tab', function(e){ if(e.detail==='ck') ckLoad(); if(e.detail==='gf'||e.detail==='ty') fillNames(); });
 })();
 
-</script></body></html>
+</script><div id="guestTools"><div id="guestBar"><button id="wishShortcut">Gửi lời chúc… <span>☏</span></button><button aria-label="Bắn tim" id="heartButton">♥ <span id="heartCount">0</span></button></div><button aria-label="Mục lục thiệp" id="guestMenuButton">☰</button><button aria-label="Thu gọn thanh lời chúc" id="collapseGuest">×</button><nav hidden="" id="guestMenu"><a href="#invitation-details">Lời mời</a><a href="#wedding-calendar">Ngày cưới</a><a href="#love-story">Love Story</a><a href="#timeline">Lịch trình</a><a href="#album">Album</a><a href="#rsvp">Xác nhận tham dự</a></nav></div></body></html>
