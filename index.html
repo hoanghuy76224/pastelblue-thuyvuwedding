@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#c6dbea"><title>Thu Thuỷ &amp; Thanh Vũ · 20.12.2026</title><meta name="description" content="Trân trọng kính mời quý gia đình đến chung vui trong lễ vu quy của Thu Thuỷ và Thanh Vũ, ngày 20 tháng 12 năm 2026."><meta property="og:title" content="Thiệp cưới Thu Thuỷ &amp; Thanh Vũ"><meta property="og:description" content="20.12.2026 · Trân trọng kính mời quý gia đình"><meta property="og:image" content="og.jpg"><meta property="og:type" content="website"><style>@font-face{font-family:'MTD SpringVibes Floral Light';src:url(fonts/3a97f1b65df0e7e0.woff2)}
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#c6dbea"><title>Thu Thuỷ &amp; Thanh Vũ · 20.12.2026</title><meta name="description" content="Trân trọng kính mời quý gia đình đến chung vui trong lễ vu quy của Thu Thuỷ và Thanh Vũ, ngày 20 tháng 12 năm 2026."><meta property="og:title" content="Thiệp cưới Thu Thuỷ &amp; Thanh Vũ"><meta property="og:description" content="20.12.2026 · Trân trọng kính mời quý gia đình"><meta property="og:image" content="https://pastelblue-thuyvuwedding.khunglongcon.com/og.jpg"><meta property="og:type" content="website"><style>@font-face{font-family:'MTD SpringVibes Floral Light';src:url(fonts/3a97f1b65df0e7e0.woff2)}
 @font-face{font-family:'1FTV VIP Riuka';src:url(fonts/dc7e0b9fe9e2a944.woff2)}
 @font-face{font-family:'iCiel Showcase Sans';src:url(fonts/66dc24660734edbc.woff2)}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/6edb69c721b23834.woff2);font-weight:100 900}
@@ -506,8 +506,27 @@ window.WeddingDB={
       async save(d){ return setDoc(doc(db, "checklist_thuyvu_pastelblue", "main"), Object.assign({}, d, {updatedAt: serverTimestamp()})); }
     }
 };
-window.dispatchEvent(new Event("weddingdb-ready"));
-</script><script>
+
+
+import {getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+const auth=getAuth(app), ownerEmail='ntd031096@gmail.com';
+const ownerReady=new Promise(resolve=>{const unsub=onAuthStateChanged(auth,user=>{unsub();resolve(user)})});
+const isOwner=user=>user?.email===ownerEmail && user.emailVerified;
+const ownerPanel=document.createElement('div');ownerPanel.id='ownerAuthPanel';
+ownerPanel.style.cssText='max-width:850px;margin:18px auto;padding:16px;background:#eff6fa;border:1px solid #bdd1e0;border-radius:12px;color:#173d59;font:15px/1.5 system-ui';
+ownerPanel.innerHTML='<p id="ownerAuthStatus" style="margin:0 0 10px">Đăng nhập Google của anh Huy để xem phản hồi và quản lý thiệp.</p><button id="ownerSignIn" style="padding:10px 16px;border:0;background:#173d59;color:white;border-radius:8px">Đăng nhập Google</button><button id="ownerSignOut" hidden style="padding:10px 16px;margin-left:8px">Đăng xuất</button>';
+document.querySelector('#adminRoot .adm-wrap').prepend(ownerPanel);
+function authUI(user){const ok=isOwner(user);document.getElementById('ownerAuthStatus').textContent=ok?'Đã đăng nhập: '+ownerEmail:'Đăng nhập Google của anh Huy để xem phản hồi và quản lý thiệp.';document.getElementById('ownerSignIn').hidden=ok;document.getElementById('ownerSignOut').hidden=!ok}
+onAuthStateChanged(auth,authUI);
+document.getElementById('ownerSignIn').addEventListener('click',async()=>{try{const provider=new GoogleAuthProvider();provider.setCustomParameters({login_hint:ownerEmail,prompt:'select_account'});const result=await signInWithPopup(auth,provider);if(!isOwner(result.user)){await signOut(auth);throw Error('Anh vui lòng chọn đúng tài khoản Google quản lý thiệp.')}authUI(result.user);document.getElementById('admReload').click()}catch(error){document.getElementById('ownerAuthStatus').textContent=error.code==='auth/popup-closed-by-user'?'Anh có thể bấm đăng nhập lại khi sẵn sàng.':error.message}});
+document.getElementById('ownerSignOut').addEventListener('click',async()=>{await signOut(auth);location.reload()});
+async function requireOwner(){await ownerReady;if(!isOwner(auth.currentUser))throw Error('Anh vui lòng đăng nhập Google ở đầu trang để xem dữ liệu.');}
+function protect(target,methods){methods.forEach(method=>{const original=target[method];target[method]=async function(...args){await requireOwner();return original.apply(this,args)}})}
+protect(window.WeddingDB,['loadAll','remove']);
+protect(window.WeddingDB.gift,['list','add','update','remove','put','exists','mark','unmark','changed','setChanged']);
+protect(window.WeddingDB.checklist,['load','save']);
+
+window.dispatchEvent(new Event("weddingdb-ready"));</script><script>
 (function(){
   /* ==== ĐỔI MẬT KHẨU ADMIN Ở ĐÂY ==== */
   var ADMIN_PASSWORD = "pastelblue2026";
@@ -549,7 +568,7 @@ window.dispatchEvent(new Event("weddingdb-ready"));
 
   function esc(s){ return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function fmtDate(ts){ if(!ts) return ''; var d=ts.toDate?ts.toDate():new Date(ts); return d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); }
-  function yes(x){ return x.attend==='Có tham dự'; }
+  function yes(x){ return (x.attend==='Có tham dự'||x.attend==='yes'); }
   function n(x){ return yes(x)?(parseInt(x.numGuest,10)||0):0; }
   function norm(t){ return String(t||'').trim().toLowerCase(); }
   function sideOf(x){ return 'gai'; }

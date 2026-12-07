@@ -14,8 +14,10 @@ Link cá nhân: `?to=Tên%20khách`. Quản trị: `#admin`. Mật khẩu giao d
 
 Firebase sử dụng collection riêng `rsvp_thuyvu_pastelblue`, `giftbook_thuyvu_pastelblue`, `giftbook_thuyvu_pastelblue_meta`, `checklist_thuyvu_pastelblue`. Không đọc/ghi dữ liệu thiệp cũ.
 
-Chưa xuất bản hosting hoặc thay đổi Firestore Rules. Trước khi nhận RSVP thật, cần cấp quyền cho collection mới trong dự án `vo-iu-dino-848d2`. Nếu rules chưa cho phép, trang hiển thị lỗi gửi rõ ràng và giữ nguyên nội dung để gửi lại, không thông báo thành công giả. Admin từ bản gốc được giữ lại và tách namespace. Cần thiết lập xác thực quản trị trước khi cho phép đọc/sửa/xoá dữ liệu thật; mật khẩu trong JS không thay thế Firestore Rules.
+Đã triển khai Cloudflare Pages tại https://pastelblue-thuyvuwedding.pages.dev và gắn domain https://pastelblue-thuyvuwedding.khunglongcon.com. Project đã được thêm vào cảnh báo Deploy thiep - tat ca project.
+
+Đã publish Firestore Rules cho các collection mới trong dự án `vo-iu-dino-848d2`. Khách được tạo phản hồi hợp lệ. Đọc/sửa/xoá RSVP, sổ tiền mừng và checklist chỉ dành cho tài khoản Google đã xác thực `ntd031096@gmail.com`. Vào `#admin`, nhập mật khẩu giao diện rồi chọn Đăng nhập Google. Hai domain đã được thêm vào Firebase Authorized domains. Các rules và dữ liệu thiệp cũ được giữ nguyên.
 
 Không thêm QR tiền mừng vì bản nguồn không có thông tin ngân hàng. Nội dung câu chuyện dùng lời mời đã có trong bản nguồn, không tự tạo sự kiện tình yêu.
 
-Ảnh xem trước `og.jpg` dùng đường dẫn tương đối để hoạt động trên hosting mới. Khi chốt domain, có thể đổi `og:image` thành URL tuyệt đối để tối ưu trình chia sẻ.
+Ảnh xem trước `og.jpg` dùng URL tuyệt đối trên domain riêng.
